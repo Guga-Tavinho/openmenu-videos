@@ -12,11 +12,6 @@ para Dreamcast com GDEMU. Ela traz:
 
 ![Vídeo tocando no lugar da capa](docs/capturas/flycast_video_16x9.png)
 
-> ⚠️ **Testado só no emulador Flycast.** Ainda não foi testado num Dreamcast com
-> GDEMU de verdade. Faça backup do seu SD antes de usar. Este projeto não é
-> oficial nem tem ligação com os autores do openMenu, do GD MENU Card Manager ou
-> com a SEGA.
-
 ## O que tem de novo
 
 ### Vídeos no lugar da capa
