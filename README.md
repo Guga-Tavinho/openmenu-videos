@@ -72,10 +72,6 @@ vídeos.
 - **Configurações salvas:** as opções novas (vídeos, idioma, protetor de tela)
   mudam o formato do arquivo de configurações do openMenu, no VMU e no SD. Se
   você voltar para o openMenu oficial, as configurações podem voltar ao padrão.
-- **Vídeos de jogos:** não estão incluídos aqui. Os direitos dos vídeos e das
-  capas são dos donos dos jogos, então cada um usa os seus.
-- **Desempenho:** a velocidade de leitura do GDEMU ainda não foi medida. Se o
-  vídeo travar no console, use durações menores.
 
 ## Para desenvolvedores
 
