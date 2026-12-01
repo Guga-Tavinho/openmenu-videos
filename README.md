@@ -49,16 +49,14 @@ Qualquer botão volta ao menu exatamente como estava.
 ## Como usar
 
 1. Baixe o `.zip` em **[Releases](../../releases)** e descompacte numa pasta.
-   Não precisa instalar o .NET.
-2. Instale o **ffmpeg**, que converte os vídeos. A forma mais fácil é abrir o
-   PowerShell e rodar `winget install ffmpeg`. Outra opção é colocar
-   `ffmpeg.exe` e `ffprobe.exe` em `tools\ffmpeg`, ao lado do programa.
-3. Abra o `GDMENUCardManager.exe` e carregue o seu SD normalmente.
-4. Em cada jogo, abra a janela de artes (a mesma de trocar a capa). Na seção
+   Não precisa instalar nada: o .NET e o ffmpeg, que converte os vídeos, já
+   vêm junto.
+2. Abra o `GDMENUCardManager.exe` e carregue o seu SD normalmente.
+3. Em cada jogo, abra a janela de artes (a mesma de trocar a capa). Na seção
    **Vídeo do jogo**, escolha a duração (15, 20 ou 30 s) e clique em
    **Adicionar vídeo**. Escolha um MP4, MKV ou AVI, que pode ser um gameplay
    baixado da internet ou gravado por você.
-5. Clique em **Salvar alterações**. O menu novo e os vídeos vão para o SD.
+4. Clique em **Salvar alterações**. O menu novo e os vídeos vão para o SD.
 
 ![Seção de vídeo no Card Manager](docs/capturas/cardmanager_ptbr_capa.png)
 
@@ -111,6 +109,7 @@ e o teste no emulador estão em [docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.m
 | `openMenu/` | BSD modificada, ver [openMenu/LICENSE.md](openMenu/LICENSE.md) |
 | `CardManager/` | GPL-3.0, ver [CardManager/LICENSE](CardManager/LICENSE) |
 | `tools/` e o restante deste repositório | GPL-3.0, ver [LICENSE](LICENSE) |
+| ffmpeg incluído no `.zip` (`tools\ffmpeg`) | GPL-3.0, build 8.1.1 de [gyan.dev](https://www.gyan.dev/ffmpeg/builds/), sem modificações; código-fonte em [ffmpeg.org](https://ffmpeg.org/releases/ffmpeg-8.1.1.tar.xz) |
 
 As alterações feitas em cada parte seguem a licença dela. O código-fonte de
 tudo que vai no `.zip` da Release está neste repositório, como a GPL exige.
@@ -129,7 +128,7 @@ for Dreamcast + GDEMU that adds:
   and of GD MENU Card Manager, which keeps English as an option;
 - a **FoldersDefaultPTBR** theme with the button legend in Portuguese.
 
-Download the `.zip` from **Releases**, install ffmpeg (`winget install ffmpeg`),
-then add a video per game in the artwork window of the Card Manager and press
+Download the `.zip` from **Releases** (ffmpeg and .NET are included), then add
+a video per game in the artwork window of the Card Manager and press
 *Save Changes*. **Only tested in the Flycast emulator so far.** Developer notes
 are in [docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.md) (Portuguese).

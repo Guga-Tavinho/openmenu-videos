@@ -132,10 +132,26 @@ Como usar:
 
 Os vídeos convertidos ficam em `tools\openMenu\video_data\<SERIAL>.OMV` e o
 pacote em `tools\openMenu\menu_data\VIDEO.DAT`. Para converter, o Card Manager
-precisa do ffmpeg: coloque `ffmpeg.exe` e `ffprobe.exe` em `tools\ffmpeg` ao
-lado do programa, ou instale o ffmpeg no PATH (`winget install ffmpeg`).
+procura `ffmpeg.exe` e `ffprobe.exe` primeiro em `tools\ffmpeg`, ao lado do
+programa, e depois no PATH.
 
-Versão pronta (não precisa instalar o .NET): o `.zip` na página de Releases.
+Versão pronta (não precisa instalar o .NET nem o ffmpeg): o `.zip` na página
+de Releases.
+
+### Montar o `.zip` de uma Release
+
+1. Publique com o `dotnet publish` mostrado logo abaixo.
+2. Copie para `tools\ffmpeg` da pasta publicada o `ffmpeg.exe`, o `ffprobe.exe`
+   e o `LICENSE` do build do ffmpeg (hoje o 8.1.1 *full* do
+   [gyan.dev](https://www.gyan.dev/ffmpeg/builds/), o mesmo do
+   `winget install ffmpeg`), mais um texto dizendo a versão e onde está o
+   código-fonte, como a GPL pede.
+3. Antes de publicar, suba a versão em `CardManager/src/version.txt` (o build
+   gera o `Constants.cs` a partir dele). O Card Manager só oferece atualização
+   quando a Release tem número maior.
+4. Nome do arquivo: `GDMENUCardManager.v<tag>-win-x64.zip`, com `<tag>` igual à
+   tag da Release (ex.: tag `1.7.2.2-videos2`). É esse nome que a atualização
+   automática procura.
 
 Para compilar de novo (precisa do .NET 8 SDK):
 
