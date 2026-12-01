@@ -100,6 +100,7 @@ static const i18n_pair i18n_pt_br[] = {
     {"Apply", "Aplicar"},
     {"Credits", "Créditos"},
     {"Folders, Updates/Fixes", "Folders, atualizações"},
+    {"Videos, PT-BR", "Vídeos, tradução PT-BR"},
     {"gdemu sdk, coder", "gdemu sdk, programação"},
     {"UI Mockups", "Esboços da interface"},
     {"Metadata DB", "Banco de metadados"},

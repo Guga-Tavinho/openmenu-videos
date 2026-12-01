@@ -115,6 +115,7 @@ PT_BR = {
 
     # ---- Credits -----------------------------------------------------------------
     "Folders, Updates/Fixes": "Folders, atualizações",
+    "Videos, PT-BR": "Vídeos, tradução PT-BR",
     "gdemu sdk, coder": "gdemu sdk, programação",
     "UI Mockups": "Esboços da interface",
     "Metadata DB": "Banco de metadados",

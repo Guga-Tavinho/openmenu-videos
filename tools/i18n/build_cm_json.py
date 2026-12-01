@@ -20,6 +20,11 @@ OUT = os.path.normpath(os.path.join(HERE, "..", "..", "CardManager", "src", "GDM
 EXTRA = {
     "Games List [": "Lista de jogos [",
     "Assign": "Atribuir",
+    "Credits of this edition": "Créditos desta edição",
+    "Game videos, screensaver and Brazilian Portuguese translation":
+        "Vídeos dos jogos, protetor de tela e tradução para português do Brasil",
+    "Based on": "Baseado em",
+    "Close": "Fechar",
     "Manage": "Editar",
     "The new language is used after GD MENU Card Manager restarts. Restart now?":
         "O novo idioma passa a valer quando o GD MENU Card Manager reiniciar. Reiniciar agora?",

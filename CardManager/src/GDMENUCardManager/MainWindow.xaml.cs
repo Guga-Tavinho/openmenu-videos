@@ -1216,6 +1216,11 @@ namespace GDMENUCardManager
             IsBusy = false;
         }
 
+        private void ButtonCredits_Click(object sender, RoutedEventArgs e)
+        {
+            new CreditsWindow { Owner = this }.ShowDialog();
+        }
+
         private void ButtonFolder_Click(object sender, RoutedEventArgs e)
         {
             var btn = (Button)sender;

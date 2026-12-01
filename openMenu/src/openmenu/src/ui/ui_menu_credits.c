@@ -527,6 +527,7 @@ typedef struct credit_pair {
 } credit_pair;
 
 static const credit_pair credits[] = {
+    (credit_pair){"Tavinho Games", "Videos, PT-BR"},
     (credit_pair){"ateam", "Folders, Updates/Fixes"},
     (credit_pair){"megavolt85", "gdemu sdk, coder"},
     (credit_pair){"u/westhinksdifferent/", "UI Mockups"},

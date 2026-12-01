@@ -138,6 +138,8 @@
                               DisplayMemberPath="Value" SelectedValuePath="Key"
                               SelectionChanged="LanguageBox_SelectionChanged"
                               ToolTip="Interface language. Takes effect after restarting GD MENU Card Manager."/>
+                    <Button VerticalAlignment="Center" Margin="30 0 0 0" Padding="10 2" Click="ButtonCredits_Click"
+                            ToolTip="Credits of this edition">Credits</Button>
                 </StackPanel>
 
                 <Button Grid.Column="5" Width="30" Margin="50 0 0 0" ToolTip="About" Click="ButtonAbout_Click">

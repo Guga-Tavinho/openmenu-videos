@@ -93,6 +93,10 @@ e o teste no emulador estão em [docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.m
 
 ## Créditos
 
+- **Tavinho Games**: vídeos dos jogos, protetor de tela e tradução PT-BR.
+  [GitHub](https://github.com/Guga-Tavinho) ·
+  [YouTube](https://www.youtube.com/@tavinho-games) ·
+  [Instagram](https://www.instagram.com/tavinho.games)
 - **[openMenu](https://github.com/mrneo240/openMenu)**: Hayden Kowalchuk (mrneo240)
   e colaboradores.
 - **[openMenu Virtual Folder Bundle](https://github.com/DerekPascarella/openMenu-Virtual-Folder-Bundle)**:
