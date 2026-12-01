@@ -1,0 +1,225 @@
+510|Diversos
+511|Diversos
+512|Configurações diversas aplicadas.\n\nAs alterações valem depois de clicar em \"Save Changes\" na janela principal.
+513|Arquivo faltando: {0}
+514|Faltam os blocos fmt ou data no arquivo WAV.
+515|Mover para baixo
+516|Mover itens
+517|Mover para cima
+518|Mover jogo(s) selecionado(s) para baixo
+519|Mover jogo(s) selecionado(s) para cima
+520|Mover esta capa para uma pasta atual
+521|Música
+522|Faixa de música
+523|Faixa de música convertida ({0}, {1}, {2}).
+525|Próximo
+526|Nenhum arquivo 0GDTEX.PVR foi encontrado neste disco
+527|Nenhum arquivo GDEMU.INI foi encontrado no cartão SD. Será criado um arquivo padrão com os tempos recomendados para o seu aparelho.
+528|Nenhum cabeçalho IP.BIN encontrado na imagem
+529|Nenhum caminho de cartão SD definido.
+530|Nenhuma capa atribuída
+531|Nada foi alterado.
+532|Nenhum bloco data encontrado no arquivo WAV
+533|Nenhuma faixa de dados encontrada no arquivo CHD
+534|Nenhuma faixa de dados encontrada no arquivo GDI.
+535|Nenhum arquivo começa dentro da faixa de dados do jogo.
+536|Sem filtro
+537|Nenhum destino de importação foi reservado.
+538|Nada encontrado.
+539|Nenhuma imagem de saída foi preparada para {0}.
+540|Nenhum patch escolhido.
+541|Nenhum descritor de volume primário foi encontrado.
+542|Nenhuma configuração (posição da janela, pasta temporária, opções de imagem etc.) será salva se você continuar.
+543|Nenhum metadado de faixa encontrado no arquivo CHD. Pode não ser uma imagem de disco.
+544|Nenhuma faixa começa no LBA 45000.
+545|Nenhuma faixa encontrada no arquivo CUE
+546|Nenhuma imagem válida encontrada na pasta
+547|Nenhum item válido selecionado.
+548|Nenhum quadro de vídeo pôde ser lido deste arquivo.
+549|Sem vídeo. O openMenu mostra a capa.
+550|Não é um arquivo RIFF
+551|Não é um arquivo RIFF.
+552|Não é um arquivo WAVE
+553|Não é um arquivo WAVE.
+554|Não é uma imagem GDI de Dreamcast válida
+555|GDI inválido: menos de três faixas.
+556|GDI inválido: linha de faixa {0} malformada.
+557|GDI inválido: a faixa 3 precisa começar no LBA 45000.
+558|Não é um clipe OMV.
+559|Indisponível para imagens compactadas ou não convertidas até que sejam salvas no cartão SD
+560|O openMenu sempre fez essas traduções de serial automaticamente, independente das configurações. Por isso, a busca de capas e os IDs dos VMUs virtuais esperam as versões ajustadas desses seriais.
+561|Nada para mostrar com o filtro atual.
+562|Um ou mais itens do arquivo compactado não foram extraídos.
+563|Uma ou mais imagens que fazem parte de conjuntos multidisco não têm o Serial necessário, o que vai atrapalhar a exibição no openMenu.\n\nDeseja continuar ignorando os números e quantidades de discos, ou voltar para editar?
+564|Um ou mais conjuntos multidisco passam de 10 discos, o máximo suportado pelo openMenu.\n\nDeseja continuar ou voltar para editar?
+565|Só discos de jogo de Dreamcast têm um arquivo 0GDTEX.PVR
+566|Só arquivos WAV PCM e float são suportados.
+567|Adicionar só as entradas que ainda não existem nos DATs atuais
+568|Só é necessário ao iniciar jogos depois de \"Exit to BIOS\" no openMenu
+569|Só é necessário ao iniciar jogos de outra região depois de \"Exit to BIOS\" no openMenu
+570|O openMenu só aceita caracteres ASCII imprimíveis (letras, números e símbolos comuns).
+571|Só aparecem os temas compatíveis com o estilo escolhido
+572|Abrir a lista de mudanças no navegador
+573|Abrir a página de versões no navegador
+574|Outro
+575|Substituir DATs
+576|Substituir DATs pelos do cartão SD
+577|Substituir os DATs pelos arquivos DAT do cartão SD
+578|Substituir os arquivos DAT locais do GD MENU Card Manager pelos que já estão no cartão SD do openMenu
+579|Substituindo arquivos DAT
+580|RENOMEIE
+583|Analisar agora
+584|O patch falhou
+585|Aplicando patch nas imagens existentes...
+586|O patch foi cancelado
+587|Aplicando patch em {0}...
+589|Fazer a ordenação FAT do cartão SD depois de salvar (não é exigido pelo GDEMU, mas mantém a raiz em ordem numérica)
+590|Mover e renomear pastas em lote
+591|Fazendo a cópia inicial dos DATs para Application Support ({0} de {1}): {2}
+592|Fazendo a configuração inicial...
+593|Tocar música de fundo em loop no openMenu
+594|Feche os programas que podem estar usando esses arquivos (ex.: gerenciador de arquivos, players de mídia) e clique em Tentar novamente.
+595|Corrija as permissões do arquivo e clique em Tentar novamente, ou clique em Continuar para seguir sem salvar as configurações.
+596|As alterações de capa ainda não salvas nesta sessão também serão incluídas.
+597|Escolha qual tipo de GDEMU você tem.
+599|Pré-carregar
+600|Preparando o conteúdo do arquivo compactado...
+601|Preparando {0}...
+602|Preservar cheats
+603|Preservar capas e metadados personalizados
+604|Preservar temas do openMenu
+607|Problema ao carregar a(s) pasta(s):\n\n{0}
+608|Prosseguir
+609|Seguir sem salvar as configurações nesta sessão
+611|Processando faixa: {0}
+612|Progresso
+613|Comprado direto do criador
+616|Sair
+618|Atribuir de novo...
+619|Verificar o arquivo de configurações de novo depois de corrigir as permissões
+620|Ler nomes no padrão TOSEC
+621|Lendo informações do IP.BIN...
+622|Ler metadados de arquivos compactados pode ser lento, principalmente pela rede.
+623|Refazendo o TOC
+624|Recomendado para a maioria dos usuários
+625|Refazer
+626|Refazer a última alteração
+627|Reduzir o tamanho da imagem
+628|O formato GDI antigo e de vida curta do Redump não é suportado.
+629|Atualizar a lista de unidades e limpar o caminho escolhido
+630|Região
+631|Sem região
+632|Patch region-free
+633|Região: {0}
+634|Lembrar depois
+635|Remover
+636|Remover item
+637|Remover vídeo
+638|Remover jogo(s) selecionado(s)
+639|Remover item(ns) selecionado(s)
+640|Remover o vídeo do serial '{0}'?
+641|Remover esta capa do FOLDRART.DAT
+642|Remover este caminho de pasta
+643|Remover a capa desta pasta do FOLDRART.DAT
+644|Remover a capa e os metadados deste jogo dos DATs
+645|Remover a prévia em vídeo deste jogo
+646|Remover {0} itens
+647|Renomear
+648|Renomear todos os jogos que estão em
+649|Renomear por {0}
+650|Renomear item selecionado
+651|A renumeração precisa terminar antes de começar uma importação.
+652|Reordenar
+653|Reordenar lista
+654|Reordenando as pastas do cartão (passada {0} de {1})...
+655|Reordenando as pastas do cartão...
+656|Substituir os arquivos DAT locais pelos que estão no cartão SD do openMenu
+659|Voltar a pasta temporária para o padrão?
+660|Voltar ao padrão do sistema
+661|Tentar novamente
+662|Voltar
+663|Desfazer a última renomeação ou movimentação
+664|Desfazer a última renomeação, movimentação ou ordenação
+666|Unidade do SD
+667|Cartão SD
+670|Salvar
+671|Salvar alterações
+672|Salvar as preferências de GDI Shrink, VGA, patch region-free e formato de conversão
+673|Opções de salvamento
+674|Salvar as alterações na unidade \"{0}\"?
+675|Salvar as alterações no cartão SD
+676|O destino do salvamento já está ocupado: {0}
+677|O salvamento não terminou: {0}\n\nA recuperação precisa de atenção: {1}
+678|A recuperação de save recusa um caminho vinculado: {0}
+679|Salvar os caminhos de pasta adicionais deste jogo
+680|Salvar a configuração de música de fundo e converter a faixa escolhida
+681|Salvar as configurações de estilo e tema padrão
+682|Salvar as configurações diversas
+683|Analisando imagens de disco
+684|Procurando jogos compatíveis com a redução...
+686|Lista rolante com capas
+687|Procurar por título ou serial (vai para o próximo resultado)
+688|Buscar/filtrar
+689|Endereço de setor não encontrado
+690|Endereço de setor {0} não encontrado
+695|Selecionar tudo
+696|Escolher a pasta para importar DATs
+697|Escolher arquivo(s)
+698|Escolher pasta
+699|Escolher imagem
+700|Escolher arquivo de música
+701|Desmarcar tudo
+702|Escolher a pasta para exportar PNGs
+703|Escolher a pasta do cartão SD
+704|Escolher pasta temporária
+705|Escolher vídeo
+706|Escolha um arquivo WAV, MP3, OGG ou FLAC para converter
+707|Escolha uma pasta com BOX.DAT e/ou META.DAT para mesclar nos DATs atuais
+708|Escolha um arquivo de música para liberar o botão Aplicar.
+709|Escolha a pasta de destino e clique em
+710|Escolha a pasta de saída para os arquivos PNG exportados
+711|Escolher pasta temporária
+712|Escolha a pasta que vai receber esta capa:
+713|A pasta escolhida não tem BOX.DAT nem META.DAT
+714|A pasta escolhida não tem BOX.DAT nem META.DAT.
+716|Ajustes de compatibilidade de serial
+717|Aviso do adaptador SD serial
+718|O serial não pode ser vazio
+720|A sessão não existe na imagem de disco
+721|Configurações
+722|Arquivo de configurações somente leitura
+723|Mostrar a capa da próxima pasta
+724|Mostrar a capa do próximo jogo
+725|Mostrar a capa da pasta anterior
+726|Mostrar a capa do jogo anterior
+727|Avisar se o adaptador SD serial não for detectado
+728|Reduzir
+729|Reduzir jogos GDI que já estão no cartão SD
+730|Reduzir imagens GDI conforme os jogos são adicionados à lista
+731|Reduzir os jogos marcados
+732|Reduzindo imagens existentes...
+733|Reduzindo {0}...
+734|Lista simples com detalhes do jogo
+735|Renomear um ou vários
+736|Tamanho
+737|Pular esta versão
+738|Pular jogos que dão problema quando reduzidos
+739|Algumas pastas não puderam voltar para a raiz do cartão e ainda estão dentro de \"{0}\":\n\n{1}
+740|Ordenar
+741|Ordenar lista
+742|Ordenar seleção
+743|Ordenar conteúdo por título
+744|Ordenar a lista por caminho da pasta + título
+745|Ordenar a lista por título
+746|Ordenar a seleção por pasta e título
+747|Ordenar a seleção por título
+748|O BOX.DAT de origem é inválido: {0}
+749|O META.DAT de origem é inválido: {0}
+750|A pasta de origem não existe ou não foi encontrada: {0}
+751|Espaço disponível: {0}
+752|Espaço necessário:
+753|Espaço a liberar: {0}
+755|Rastreamento da pilha: {0}
+756|Preparar as alterações de capa desta pasta (os DATs só são gravados ao clicar em Save Changes na janela principal)
+757|Preparar as alterações de capa deste jogo (os DATs só são gravados ao clicar em Save Changes na janela principal)
+758|Começar análise

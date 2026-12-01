@@ -1,0 +1,99 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="420" d:DesignHeight="400"
+        x:Class="GDMENUCardManager.ArtworkWindow"
+        Title="{Binding WindowTitle}" Width="420" SizeToContent="Height" CanResize="False" CanMinimize="False"
+        WindowStartupLocation="CenterOwner">
+  <Grid Margin="10">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- Serial ID -->
+    <TextBlock Grid.Row="0" Text="{Binding Serial}" FontWeight="Bold" Foreground="Black"
+               HorizontalAlignment="Center" Margin="0,0,0,10"/>
+
+<!-- Preview -->
+    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+      <Button Click="NavigatePrev_Click"
+              IsEnabled="{Binding CanNavigatePrev}"
+              ToolTip.Tip="Show previous game's artwork"
+              VerticalAlignment="Center" Width="30" Height="40" Padding="0" Margin="0,0,40,0">
+        <Path Data="M 10,0 L 0,8 L 10,16" Stroke="Black" StrokeThickness="2"
+              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Button>
+
+      <Border BorderBrush="Gray" BorderThickness="1"
+              Width="260" Height="260" VerticalAlignment="Center" Margin="0,0,40,0">
+        <Grid>
+          <TextBlock Text="No artwork assigned" HorizontalAlignment="Center" VerticalAlignment="Center"
+                     IsVisible="{Binding !HasPreviewImage}"/>
+          <Image Source="{Binding PreviewImage}" Stretch="Uniform"
+                 IsVisible="{Binding HasPreviewImage}"/>
+        </Grid>
+      </Border>
+
+      <Button Click="NavigateNext_Click"
+              IsEnabled="{Binding CanNavigateNext}"
+              ToolTip.Tip="Show next game's artwork"
+              VerticalAlignment="Center" Width="30" Height="40" Padding="0">
+        <Path Data="M 0,0 L 10,8 L 0,16" Stroke="Black" StrokeThickness="2"
+              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Button>
+    </StackPanel>
+
+    <!-- Info Label -->
+    <TextBlock Grid.Row="2" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="0,10,0,0" Foreground="Black"
+               Text="Artwork changes aren't written to DAT files until clicking Save Changes in the main window."/>
+
+    <!-- Game video (openMenu plays it in place of the box art) -->
+    <Border Grid.Row="3" BorderBrush="Gray" BorderThickness="1" Padding="8" Margin="0,12,0,0">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock Text="Game Video" FontWeight="Bold" Foreground="Black"/>
+          <TextBlock Text="{Binding VideoStatusText}" Foreground="Black" TextWrapping="Wrap"/>
+          <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+            <TextBlock Text="Length:" Foreground="Black" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <ComboBox ItemsSource="{Binding VideoLengthChoices}" SelectedItem="{Binding VideoSeconds, Mode=TwoWay}"
+                      Width="80" IsEnabled="{Binding CanAddVideo}"
+                      ToolTip.Tip="How much of the video (from the start) Add Video converts. Each 10 s takes about 4 MB on the SD card.">
+              <ComboBox.ItemTemplate>
+                <DataTemplate>
+                  <TextBlock Text="{Binding StringFormat='{}{0} s'}"/>
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+          </StackPanel>
+        </StackPanel>
+        <Button Grid.Column="1" Content="Add Video" Click="AddVideo_Click" Padding="12,6" Margin="10,0,0,0"
+                IsEnabled="{Binding CanAddVideo}"
+                ToolTip.Tip="Convert a video file (MP4, MKV, AVI...) into a preview that openMenu plays in place of this game's artwork"/>
+        <Button Grid.Column="2" Content="Remove Video" Click="RemoveVideo_Click" Padding="12,6" Margin="10,0,0,0"
+                IsEnabled="{Binding HasVideo}"
+                ToolTip.Tip="Remove this game's video preview"/>
+      </Grid>
+    </Border>
+
+    <!-- Buttons -->
+    <StackPanel x:Name="ButtonRow" Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+      <Button Content="Browse for Image" Click="BrowseImage_Click" Margin="0,0,10,0" Padding="15,8"
+              ToolTip.Tip="Choose a PNG, JPG, or BMP file to use as artwork for this game"/>
+      <Button Content="Import From Disc" Click="ImportFromDisc_Click" Margin="0,0,10,0" Padding="15,8"
+              IsEnabled="{Binding CanImportFromDisc}"
+              ToolTip.ShowOnDisabled="True"
+              ToolTip.Tip="{Binding ImportFromDiscTooltip}"/>
+      <Button Content="Delete Entry" Click="DeleteEntry_Click" Margin="0,0,10,0" Padding="15,8"
+              IsEnabled="{Binding CanDelete}"
+              ToolTip.Tip="Remove this game's artwork and metadata from the DATs"/>
+      <Button Content="Save" Click="Apply_Click" Padding="15,8"
+              IsEnabled="{Binding HasUnsavedChanges}"
+              ToolTip.Tip="Stage artwork changes for this game (DAT files aren't written until you click Save Changes in the main window)"/>
+    </StackPanel>
+  </Grid>
+</Window>

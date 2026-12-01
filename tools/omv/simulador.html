@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador OMV</title>
+<style>
+  :root {
+    --bg: #101214;
+    --panel: #1a1d21;
+    --line: #2b3036;
+    --text: #e6e8ea;
+    --muted: #8d949c;
+    --accent: #f08a24;
+    --ok: #4cb782;
+    --bad: #e5534b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 1120px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 18px; margin: 0 0 4px; font-weight: 600; }
+  p.sub { margin: 0 0 16px; color: var(--muted); }
+  .layout { display: grid; grid-template-columns: minmax(0, 640px) minmax(260px, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
+  .screen { width: 100%; aspect-ratio: 4 / 3; background: #000; border: 1px solid var(--line); display: block; image-rendering: auto; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px; }
+  .panel + .panel { margin-top: 12px; }
+  .panel h2 { font-size: 13px; font-weight: 600; margin: 0 0 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  label.row { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; margin-bottom: 10px; }
+  label.row input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+  .val { font-variant-numeric: tabular-nums; color: var(--accent); }
+  .check { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .drop {
+    border: 1px dashed var(--line); border-radius: 6px; padding: 14px; text-align: center; color: var(--muted);
+    cursor: pointer;
+  }
+  .drop.over { border-color: var(--accent); color: var(--text); }
+  .drop input { display: none; }
+  dl.stats { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-variant-numeric: tabular-nums; }
+  dl.stats dt { color: var(--muted); }
+  dl.stats dd { margin: 0; text-align: right; }
+  .bar { height: 8px; background: #000; border-radius: 4px; overflow: hidden; margin-top: 6px; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .1s linear; }
+  .good { color: var(--ok); } .warn { color: var(--bad); }
+  .keys { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  kbd { background: #000; border: 1px solid var(--line); border-radius: 3px; padding: 0 5px; font: 12px ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Simulador de vídeo do openMenu</h1>
+  <p class="sub">Abre um <code>VIDEO.DAT</code> ou <code>.OMV</code>, decodifica os frames VQ como o PowerVR do Dreamcast e o áudio ADPCM como o AICA, simulando a leitura do GD.</p>
+
+  <div class="layout">
+    <div>
+      <canvas id="screen" class="screen" width="640" height="480"></canvas>
+      <div class="keys"><kbd>↑</kbd> <kbd>↓</kbd> trocar de jogo &nbsp; <kbd>M</kbd> som &nbsp; Clique na tela para liberar o áudio do navegador.</div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Arquivo</h2>
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept=".dat,.omv,.DAT,.OMV">
+          <span id="dropText">Solte o VIDEO.DAT aqui ou clique para escolher</span>
+        </label>
+      </div>
+
+      <div class="panel">
+        <h2>Leitura do GD (simulada)</h2>
+        <label class="row"><span>Velocidade</span><span class="val" id="speedV"></span>
+          <input type="range" id="speed" min="150" max="2400" step="50" value="1000"></label>
+        <label class="row"><span>Tempo de busca (seek)</span><span class="val" id="seekV"></span>
+          <input type="range" id="seek" min="0" max="250" step="5" value="80"></label>
+        <label class="row"><span>Espera antes de tocar</span><span class="val" id="delayV"></span>
+          <input type="range" id="delay" min="0" max="2000" step="50" value="600"></label>
+        <label class="row"><span>Buffer (frames)</span><span class="val" id="ringV"></span>
+          <input type="range" id="ring" min="2" max="24" step="1" value="8"></label>
+        <div class="check"><input type="checkbox" id="contend"><label for="contend">BGM disputando o disco (64 KB a cada 0,5 s)</label></div>
+        <div class="check"><input type="checkbox" id="mute"><label for="mute">Sem som</label></div>
+      </div>
+
+      <div class="panel">
+        <h2>Estado</h2>
+        <dl class="stats">
+          <dt>Jogo</dt><dd id="sId">—</dd>
+          <dt>Formato</dt><dd id="sFmt">—</dd>
+          <dt>Banda necessária</dt><dd id="sNeed">—</dd>
+          <dt>Frame</dt><dd id="sFrame">—</dd>
+          <dt>Travadas</dt><dd id="sStall">0</dd>
+          <dt>Tempo até 1º frame</dt><dd id="sFirst">—</dd>
+        </dl>
+        <div class="bar" title="buffer"><i id="sBuf"></i></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+"use strict";
+const SECTOR = 2048, CB_BYTES = 2048;
+const $ = (id) => document.getElementById(id);
+
+/* ---------- formato ---------- */
+function parseClipHeader(dv, off) {
+  const m = String.fromCharCode(dv.getUint8(off), dv.getUint8(off + 1), dv.getUint8(off + 2), dv.getUint8(off + 3));
+  if (m !== "OMV1") return null;
+  return {
+    width: dv.getUint16(off + 4, true), height: dv.getUint16(off + 6, true),
+    fpsNum: dv.getUint16(off + 8, true), fpsDen: dv.getUint16(off + 10, true),
+    frames: dv.getUint32(off + 12, true), audioRate: dv.getUint32(off + 16, true),
+    channels: dv.getUint16(off + 20, true), chunkSectors: dv.getUint16(off + 22, true),
+    videoBytes: dv.getUint32(off + 24, true), dispW: dv.getUint16(off + 28, true),
+    dispH: dv.getUint16(off + 30, true), flags: dv.getUint32(off + 32, true),
+  };
+}
+
+function parseFile(buf) {
+  const dv = new DataView(buf);
+  const magic = String.fromCharCode(...new Uint8Array(buf, 0, 4));
+  const clips = [];
+  if (magic === "OMVP") {
+    const count = dv.getUint32(8, true);
+    for (let i = 0; i < count; i++) {
+      const o = SECTOR + i * 32;
+      let id = "";
+      for (let k = 0; k < 16; k++) { const c = dv.getUint8(o + k); if (!c) break; id += String.fromCharCode(c); }
+      const start = dv.getUint32(o + 16, true) * SECTOR;
+      const hdr = parseClipHeader(dv, start);
+      if (hdr) clips.push({ id, start, hdr });
+    }
+  } else if (magic === "OMV1") {
+    clips.push({ id: "CLIPE", start: 0, hdr: parseClipHeader(dv, 0) });
+  }
+  return clips;
+}
+
+/* ---------- VQ (PowerVR) ---------- */
+const twCache = {};
+function twiddle(n) {
+  if (twCache[n]) return twCache[n];
+  const spread = (v) => { let r = 0; for (let b = 0; b < 16; b++) r |= ((v >> b) & 1) << (2 * b); return r; };
+  const t = new Uint32Array(n * n);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) t[y * n + x] = spread(y) | (spread(x) << 1);
+  return (twCache[n] = t);
+}
+function c565(v) {
+  const r = (v >> 11) & 31, g = (v >> 5) & 63, b = v & 31;
+  return 0xff000000 | (((b << 3) | (b >> 2)) << 16) | (((g << 2) | (g >> 4)) << 8) | ((r << 3) | (r >> 2));
+}
+function decodeVQ(bytes, size, out32) {
+  const bn = size >> 1, tw = twiddle(bn);
+  const cb = new Uint32Array(1024);
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  for (let i = 0; i < 1024; i++) cb[i] = c565(dv.getUint16(i * 2, true));
+  const idx = bytes.subarray(CB_BYTES, CB_BYTES + bn * bn);
+  for (let by = 0; by < bn; by++) {
+    for (let bx = 0; bx < bn; bx++) {
+      const e = idx[tw[by * bn + bx]] * 4;
+      const p = (by * 2) * size + bx * 2;
+      out32[p] = cb[e];              // (x0,y0)
+      out32[p + size] = cb[e + 1];   // (x0,y1)
+      out32[p + 1] = cb[e + 2];      // (x1,y0)
+      out32[p + size + 1] = cb[e + 3]; // (x1,y1)
+    }
+  }
+}
+
+/* ---------- ADPCM (AICA / Yamaha) ---------- */
+const ISCALE = [230, 230, 230, 230, 307, 409, 512, 614, 230, 230, 230, 230, 307, 409, 512, 614];
+const DIFF = [1, 3, 5, 7, 9, 11, 13, 15, -1, -3, -5, -7, -9, -11, -13, -15];
+class AdpcmDec {
+  constructor() { this.p = 0; this.s = 127; }
+  nib(n) {
+    this.p += Math.trunc(this.s * DIFF[n] / 8);
+    if (this.p > 32767) this.p = 32767; else if (this.p < -32768) this.p = -32768;
+    this.s = (this.s * ISCALE[n]) >> 8;
+    if (this.s < 127) this.s = 127; else if (this.s > 24576) this.s = 24576;
+    return this.p / 32768;
+  }
+}
+
+/* ---------- estado ---------- */
+let file = null, clips = [], sel = 0;
+let audioCtx = null, gain = null;
+const tex = document.createElement("canvas");
+const texCtx = tex.getContext("2d");
+let player = null;
+const screen = $("screen"), sctx = screen.getContext("2d");
+
+function settings() {
+  return {
+    speed: +$("speed").value * 1024, seek: +$("seek").value / 1000, delay: +$("delay").value / 1000,
+    ring: +$("ring").value, contend: $("contend").checked,
+  };
+}
+function syncLabels() {
+  $("speedV").textContent = $("speed").value + " KB/s";
+  $("seekV").textContent = $("seek").value + " ms";
+  $("delayV").textContent = $("delay").value + " ms";
+  $("ringV").textContent = $("ring").value;
+}
+["speed", "seek", "delay", "ring"].forEach((id) => $(id).addEventListener("input", syncLabels));
+syncLabels();
+$("mute").addEventListener("change", () => { if (gain) gain.gain.value = $("mute").checked ? 0 : 1; });
+
+function ensureAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    gain = audioCtx.createGain();
+    gain.gain.value = $("mute").checked ? 0 : 1;
+    gain.connect(audioCtx.destination);
+  }
+  if (audioCtx.state === "suspended") audioCtx.resume();
+}
+
+/*
+ * The simulated GD drive: one read at a time. Each chunk read costs
+ * (seek if the head moved) + bytes / speed. The video player consumes
+ * chunks at fps; a chunk not ready at its time = stall (frame held).
+ * This mirrors the reader thread + ring buffer planned for the Dreamcast.
+ */
+class Player {
+  constructor(clip, now) {
+    this.clip = clip; this.h = clip.hdr;
+    this.fps = this.h.fpsNum / this.h.fpsDen;
+    this.chunkBytes = this.h.chunkSectors * SECTOR;
+    this.armedAt = now + settings().delay;   // hover delay before opening
+    this.state = "wait";
+    this.readFrame = 0;          // next chunk index to read
+    this.driveFree = 0;          // time the drive finishes its current job
+    this.headPos = -1;           // byte position after last read
+    this.ready = new Map();      // frame index -> time it becomes available
+    this.shown = -1; this.stalls = 0; this.clock0 = 0; this.pausedFor = 0;
+    this.firstAt = null; this.openedAt = null;
+    this.nextContend = 0;
+    this.dec = Array.from({ length: Math.max(1, this.h.channels) }, () => new AdpcmDec());
+    this.audioT = 0;
+    this.pix = new ImageData(this.h.width, this.h.height);
+    this.pix32 = new Uint32Array(this.pix.data.buffer);
+    tex.width = this.h.width; tex.height = this.h.height;
+  }
+
+  readCost(pos, bytes, s) {
+    let t = bytes / s.speed;
+    if (pos !== this.headPos) t += s.seek;
+    this.headPos = pos + bytes;
+    return t;
+  }
+
+  scheduleReads(now) {
+    const s = settings();
+    while (this.driveFree <= now + 0.05) {
+      // other users of the drive (BGM refill)
+      if (s.contend && this.driveFree >= this.nextContend) {
+        // BGM.ADP lives elsewhere on the disc: seek there, read 64 KB,
+        // and the next video read has to seek back
+        this.driveFree = Math.max(this.driveFree, now) + 65536 / s.speed + s.seek;
+        this.nextContend = this.driveFree + 0.5;
+        this.headPos = -1;
+        continue;
+      }
+      const inFlight = this.readFrame - Math.max(0, this.shown);
+      if (inFlight >= s.ring) break;
+      const idx = this.readFrame % this.h.frames;
+      const pos = this.clip.start + SECTOR + idx * this.chunkBytes;
+      const t = Math.max(this.driveFree, now) + this.readCost(pos, this.chunkBytes, s);
+      this.ready.set(this.readFrame, t);
+      this.driveFree = t;
+      this.readFrame++;
+      if (!(this.h.flags & 1) && this.readFrame >= this.h.frames) break;
+    }
+  }
+
+  tick(now) {
+    if (this.state === "wait") {
+      if (now < this.armedAt) return;
+      // open: read the clip header (one sector, with seek)
+      const s = settings();
+      this.driveFree = now + this.readCost(this.clip.start, SECTOR, s);
+      this.openedAt = now;
+      this.state = "fill";
+    }
+    this.scheduleReads(now);
+    const prefill = Math.min(4, this.h.frames);
+    if (this.state === "fill") {
+      const t = this.ready.get(prefill - 1);
+      if (t !== undefined && t <= now) {
+        this.state = "play"; this.clock0 = now;
+        this.firstAt = now - this.openedAt + settings().delay;
+        if (audioCtx) this.audioT = audioCtx.currentTime + 0.05;
+      } else return;
+    }
+    // play
+    let want = Math.floor((now - this.clock0 - this.pausedFor) * this.fps);
+    if (!(this.h.flags & 1) && want >= this.h.frames) want = this.h.frames - 1;
+    while (this.shown < want) {
+      const f = this.shown + 1;
+      const t = this.ready.get(f);
+      if (t === undefined || t > now) {
+        // data not there yet: hold the frame, push the clock back
+        this.stalls++; this.pausedFor += 1 / 60;
+        break;
+      }
+      this.present(f);
+    }
+  }
+
+  present(f) {
+    const idx = f % this.h.frames;
+    const off = this.clip.start + SECTOR + idx * this.chunkBytes;
+    const bytes = new Uint8Array(file, off, this.chunkBytes);
+    decodeVQ(bytes, this.h.width, this.pix32);
+    texCtx.putImageData(this.pix, 0, 0);
+    if (this.h.audioRate && audioCtx) this.queueAudio(bytes.subarray(Math.ceil(this.h.videoBytes / SECTOR) * SECTOR));
+    this.ready.delete(f);
+    this.shown = f;
+  }
+
+  queueAudio(a) {
+    const dv = new DataView(a.buffer, a.byteOffset, a.byteLength);
+    const n = dv.getUint32(0, true);
+    const data = a.subarray(4, 4 + n);
+    const ch = this.h.channels;
+    const frames = ch === 2 ? n : n * 2;
+    if (!frames) return;
+    const buf = audioCtx.createBuffer(ch, frames, this.h.audioRate);
+    if (ch === 2) {
+      const L = buf.getChannelData(0), R = buf.getChannelData(1);
+      for (let i = 0; i < n; i++) { L[i] = this.dec[0].nib(data[i] >> 4); R[i] = this.dec[1].nib(data[i] & 15); }
+    } else {
+      const M = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) { M[i * 2] = this.dec[0].nib(data[i] & 15); M[i * 2 + 1] = this.dec[0].nib(data[i] >> 4); }
+    }
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf; src.connect(gain);
+    const t = Math.max(this.audioT, audioCtx.currentTime + 0.02);
+    src.start(t);
+    this.audioT = t + buf.duration;
+  }
+
+  buffered(now) {
+    let n = 0;
+    for (const t of this.ready.values()) if (t <= now) n++;
+    return n;
+  }
+}
+
+/* ---------- tela (imitando o tema "Folders") ---------- */
+function drawScreen(now) {
+  const g = sctx;
+  g.fillStyle = "#0c1a2b"; g.fillRect(0, 0, 640, 480);
+  const grad = g.createLinearGradient(0, 0, 0, 480);
+  grad.addColorStop(0, "#16324f"); grad.addColorStop(1, "#08111c");
+  g.fillStyle = grad; g.fillRect(0, 0, 640, 480);
+
+  g.fillStyle = "#e6e8ea"; g.font = "bold 20px system-ui, sans-serif";
+  g.fillText("openMenu  ·  simulador", 24, 40);
+
+  g.font = "16px system-ui, sans-serif";
+  const top = Math.max(0, Math.min(sel - 6, clips.length - 13));
+  for (let i = top; i < Math.min(clips.length, top + 13); i++) {
+    const y = 84 + (i - top) * 28;
+    if (i === sel) { g.fillStyle = "rgba(240,138,36,.85)"; g.fillRect(20, y - 19, 370, 26); }
+    g.fillStyle = i === sel ? "#000" : "#cfd6dd";
+    g.fillText(clips[i].id, 30, y);
+  }
+  if (!clips.length) {
+    g.fillStyle = "#8d949c"; g.fillText("Nenhum arquivo carregado", 30, 90);
+  }
+
+  // art slot: same defaults as ui_folders.c (x 415, y 215, size 210)
+  const ax = 415, ay = 215, as = 210;
+  g.strokeStyle = "rgba(255,255,255,.25)"; g.strokeRect(ax - 1, ay - 1, as + 2, as + 2);
+  if (player && player.shown >= 0) {
+    const h = player.h;
+    let w = as, hh = Math.round(as * h.dispH / h.dispW);
+    if (hh > as) { hh = as; w = Math.round(as * h.dispW / h.dispH); }
+    g.fillStyle = "#000"; g.fillRect(ax, ay, as, as);
+    g.imageSmoothingEnabled = true;
+    g.drawImage(tex, ax + (as - w) / 2, ay + (as - hh) / 2, w, hh);
+  } else {
+    g.fillStyle = "rgba(0,0,0,.35)"; g.fillRect(ax, ay, as, as);
+    g.fillStyle = "#8d949c"; g.font = "14px system-ui, sans-serif";
+    const msg = !player ? "" : player.state === "wait" ? "(capa)" : "carregando…";
+    g.fillText(msg, ax + as / 2 - g.measureText(msg).width / 2, ay + as / 2);
+  }
+}
+
+function updateStats(now) {
+  if (!player) return;
+  const h = player.h, s = settings();
+  $("sId").textContent = player.clip.id;
+  $("sFmt").textContent = `${h.width}×${h.height} VQ · ${player.fps} fps · ${h.audioRate ? h.audioRate + " Hz " + (h.channels === 2 ? "estéreo" : "mono") : "sem áudio"}`;
+  const need = h.chunkSectors * SECTOR * player.fps / 1024;
+  const needEl = $("sNeed");
+  needEl.textContent = `${need.toFixed(0)} KB/s`;
+  needEl.className = need < s.speed / 1024 * 0.85 ? "good" : "warn";
+  $("sFrame").textContent = player.shown < 0 ? "—" : `${(player.shown % h.frames) + 1} / ${h.frames}`;
+  const st = $("sStall"); st.textContent = player.stalls; st.className = player.stalls ? "warn" : "good";
+  $("sFirst").textContent = player.firstAt == null ? "—" : (player.firstAt * 1000).toFixed(0) + " ms";
+  const b = player.buffered(now);
+  $("sBuf").style.width = Math.min(100, b / s.ring * 100) + "%";
+}
+
+function select(i) {
+  if (!clips.length) return;
+  sel = (i + clips.length) % clips.length;
+  player = new Player(clips[sel], performance.now() / 1000);
+}
+
+function loop() {
+  const now = performance.now() / 1000;
+  if (player) player.tick(now);
+  drawScreen(now);
+  updateStats(now);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ---------- entrada ---------- */
+window.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowDown") { ensureAudio(); select(sel + 1); e.preventDefault(); }
+  else if (e.key === "ArrowUp") { ensureAudio(); select(sel - 1); e.preventDefault(); }
+  else if (e.key === "m" || e.key === "M") { $("mute").checked = !$("mute").checked; $("mute").dispatchEvent(new Event("change")); }
+});
+screen.addEventListener("click", () => { ensureAudio(); if (player) select(sel); });
+
+async function load(f) {
+  const buf = await f.arrayBuffer();
+  const c = parseFile(buf);
+  if (!c.length) { $("dropText").textContent = "Arquivo não reconhecido (esperado VIDEO.DAT ou .OMV)"; return; }
+  file = buf; clips = c; $("dropText").textContent = `${f.name} · ${c.length} vídeo(s)`;
+  select(0);
+}
+// simulador.html?f=caminho/VIDEO.DAT when served over http
+const qf = new URLSearchParams(location.search).get("f");
+if (qf && location.protocol.startsWith("http")) {
+  fetch(qf).then((r) => r.ok ? r.blob() : Promise.reject(r.status))
+    .then((b) => load(new File([b], qf.split("/").pop())))
+    .catch(() => { $("dropText").textContent = "Não consegui abrir " + qf; });
+}
+$("file").addEventListener("change", (e) => e.target.files[0] && load(e.target.files[0]));
+const drop = $("drop");
+drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); });
+</script>
+</body>
+</html>

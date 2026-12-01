@@ -1,0 +1,227 @@
+0|\"Analisar agora\"
+1|\"Esperar o salvamento\"
+2|\"{0}\" já existe na raiz do cartão. Verifique erros no cartão (chkdsk ou fsck) antes de apagar qualquer uma das cópias.
+3|\"{0}\" já existe.
+7|(nenhuma pasta selecionada)
+8|1 imagem de disco não tem um Serial ID.
+11|Foi detectada uma adição em lote de {0} imagens de disco compactadas.
+12|Uma migração única vai:
+13|Agora será feita uma análise única de todas as imagens de disco para:
+14|Um caminho reservado de recuperação de save está ocupado: {0}, {1}
+15|Uma ferramenta para gerenciar um cartão SD do GDEMU e seu conteúdo
+16|Sobre
+17|Sobre o GD MENU Card Manager
+18|Adicionar
+19|Adicionar capa
+20|Adicionar imagens de disco compactadas
+21|Adicionar capa de pasta
+22|Adicionar item
+23|Adicionar vídeo
+24|Adicionar outro caminho de pasta para este jogo
+25|Adicionar jogo(s)
+26|Adicionar {0} itens
+27|Adicionando imagens de disco
+28|Adicionando {0}...
+29|Caminhos de pasta adicionais só estão disponíveis no modo openMenu.
+30|Depois de salvar, ordena a raiz em ordem numérica. Não é exigido pelo GDEMU.
+33|A imagem do Alcohol 120% descreve um disco do tipo {0}
+35|Todas as entradas dos DATs foram apagadas.
+36|Todos os arquivos
+37|Também aplicar o GDI shrink a jogos adicionados de arquivos compactados
+38|Também reduzir compactados
+39|Locais de recuperação de save ambíguos. Preserve os dois caminhos: {0}, {1}
+40|Um item do arquivo compactado não foi extraído por completo.
+41|Ocorreu um erro: {0}
+42|Uma preparação incompleta foi preservada em {0}. Os jogos numerados não foram removidos.
+43|Um salvamento interrompido deixou uma cópia temporária incompleta:\n\n{0}\n\nDescartar só esta cópia incompleta? Os jogos numerados e os arquivos de origem serão preservados. Depois você pode tentar importar de novo a partir da origem.
+44|Outra operação no cartão já está em andamento.
+45|As edições feitas antes de salvar são mantidas.
+47|Aplicar
+48|Aplicar alterações
+49|Aplicar todas as renomeações e movimentações de pastas
+50|Aplicar todas as renomeações, movimentações e ordenações de pastas
+51|Aplicar o patch de VGA aos jogos que já estão no cartão SD
+52|Aplicar o patch de VGA aos jogos conforme são adicionados à lista
+53|Aplicar a renomeação em lote aos jogos correspondentes
+54|Aplicar as traduções marcadas
+55|Aplicar o patch region-free aos jogos que já estão no cartão SD
+56|Aplicar o patch region-free aos jogos conforme são adicionados à lista
+57|Aplicar aos jogos existentes
+58|Aplicar aos jogos novos
+59|Aplicando opções de preservação...
+60|O arquivo \"{0}\" contém {1} imagens de disco compatíveis. O GD MENU Card Manager aceita uma imagem por arquivo compactado. Só a primeira encontrada, \"{2}\", será adicionada.
+61|O nome do item no arquivo compactado não pode ser vazio.
+62|O nome do item no arquivo compactado sai da raiz do arquivo.
+63|O nome do item no arquivo compactado precisa ser relativo.
+64|Capas
+65|Capas (modo openMenu)
+66|Capa - {0}
+67|As alterações de capa não são gravadas nos arquivos DAT até clicar em
+68|As alterações de capa não são gravadas nos arquivos DAT até clicar em Save Changes na janela principal.
+69|Atribuir caminhos de pasta adicionais
+70|Atribuir caminho de pasta
+71|Atribuir caminho de pasta só está disponível no modo openMenu.
+72|Atribuir caminhos de pasta
+73|Atribuir caminhos de pasta adicionais ao item selecionado
+74|Atribuir capa
+75|Atribuir capas às pastas mostradas no modo Folders do openMenu
+76|Atribuir a capa à pasta selecionada
+77|Atribuir o caminho de pasta digitado aos jogos selecionados
+78|Arquivos de áudio
+79|Autêntico
+80|Automático
+81|Renomear título automaticamente
+82|Renomear títulos automaticamente
+83|Arquivo BIN não encontrado: {0}
+84|BOX.DAT e ICON.DAT não foram encontrados no local esperado.\n\nEsses arquivos são necessários para mostrar capas no openMenu.\n\nClique em Create para criar arquivos DAT vazios.\n\nClique em Close para fechar e adicionar os arquivos manualmente.\n\nClique em Skip para seguir sem os recursos de capa.
+85|BOX.DAT e ICON.DAT não foram encontrados no local esperado.\n\nEsses arquivos são necessários para mostrar capas no openMenu.\n\nClique em Sim para criar arquivos DAT vazios.\n\nClique em Não para fechar e adicionar os arquivos manualmente.\n\nClique em Cancelar para seguir sem os recursos de capa.
+86|Arquivo BOX.DAT não encontrado
+87|BOX.DAT não foi encontrado, mas ICON.DAT existe.\n\nO BOX.DAT é necessário para gerenciar capas.\n\nClique em Create para criar um BOX.DAT vazio.\n\nClique em Close para fechar e adicionar o BOX.DAT manualmente.\n\nClique em Skip para seguir sem os recursos de capa.
+88|BOX.DAT não foi encontrado, mas ICON.DAT existe.\n\nO BOX.DAT é necessário para gerenciar capas.\n\nClique em Sim para criar um BOX.DAT vazio.\n\nClique em Não para fechar e adicionar o BOX.DAT manualmente.\n\nClique em Cancelar para seguir sem os recursos de capa.
+90|Música de fundo
+91|A música de fundo está ligada, mas nenhum arquivo de música foi escolhido.
+92|Configuração de música de fundo aplicada.
+93|Linha FILE inválida: {0}
+94|Mover e renomear pastas em lote
+95|Mover/renomear pastas em lote
+96|Mover/renomear pastas em lote (modo openMenu)
+97|Renomear pastas em lote
+98|Renomear em lote
+99|Antes de salvar, procura arquivos travados por outro programa (ex.: Explorador de Arquivos, antivírus).
+100|Antes de salvar, procura arquivos travados por outro programa (ex.: gerenciador de arquivos, antivírus).
+101|Antes de começar, os DATs que estão na pasta \"tools\\openMenu\\menu_data\" serão copiados para a pasta \"dat_backups\".
+102|Antes de começar, os DATs que estão na pasta \"tools\\openMenu\\menu_data\" serão copiados para a pasta \"dat_backups\".\n\nUse \"Browse\" para escolher uma pasta com BOX.DAT ou META.DAT (ou os dois); o ICON.DAT é gerado automaticamente a partir do BOX.DAT.\n\nDecida se só as entradas que faltam nos DATs atuais devem ser importadas, ou se todas devem ser importadas, substituindo o que já existe. Depois clique em \"Begin Import\".\n\nAs alterações de capa ainda não salvas nesta sessão também serão incluídas.
+103|Antes de começar, os DATs que estão em {0} serão copiados para a pasta {1}.\n\nUse \"Browse\" para escolher uma pasta com BOX.DAT ou META.DAT (ou os dois); o ICON.DAT é gerado automaticamente a partir do BOX.DAT.\n\nDecida se só as entradas que faltam nos DATs atuais devem ser importadas, ou se todas devem ser importadas, substituindo o que já existe. Depois clique em \"Begin Import\".\n\nAs alterações de capa ainda não salvas nesta sessão também serão incluídas.
+104|Começar exportação
+105|Começar importação
+106|Começar a análise única de metadados
+107|Iniciar jogos de outra região
+110|Procurar
+111|Procurar imagem
+112|Procurar uma pasta para o cartão SD
+113|Procurar...
+115|CCD/IMG/SUB ou CDI
+116|Checksums do CD
+118|Arquivo CHD não encontrado após a extração
+119|Arquivo CHD não encontrado na lista de arquivos da imagem
+120|Arquivo CUE não encontrado
+121|Arquivo CUE não encontrado após a extração
+122|Arquivo CUE não encontrado na lista de arquivos da imagem
+123|PERSONALIZADO #{0}
+124|Guardando metadados: {0}
+125|Não é possível carregar de arquivos compactados.
+127|Cancelar
+128|Cancelar a ordenação do conteúdo
+129|Cancelar o download
+130|Cancelar o salvamento
+132|Só pode ser editado depois de salvar as alterações do cartão SD.
+133|Só pode ser lido desta imagem de disco depois de salvar as alterações do cartão SD.
+136|Pasta raiz não encontrada...
+137|Não é possível mover uma pasta para dentro de uma subpasta dela.
+138|Não foi possível abrir o arquivo de dados
+139|Não foi possível ler o IP.BIN do Dreamcast na imagem CHD
+140|Não foi possível ler o registro de recuperação de save. Preserve esta pasta: {0}
+141|Não foi possível ler dados do arquivo
+142|Maiúsculas
+143|Trocar capa
+144|Trocar capa da pasta
+145|As alterações valem depois de clicar em
+146|Procurar no GitHub uma versão mais nova do openMenu Virtual Folder Bundle
+147|Procurar atualizações
+148|Procurar arquivos/pastas travados antes de salvar
+149|Verificar os arquivos listados de novo depois de fechar os programas que os usam
+150|Procurando arquivos e pastas travados...
+151|Procurando um arquivo 0GDTEX.PVR neste disco...
+152|Escolha um arquivo PNG, JPG ou BMP para usar como capa desta pasta
+153|Escolha um arquivo PNG, JPG ou BMP para usar como capa deste jogo
+154|Escolha quais arquivos atuais preservar durante a atualização. Os itens marcados NÃO serão substituídos.
+155|Limpar tudo
+156|Limpar todas as entradas dos DATs
+157|Limpar DATs
+158|Apagar todas as capas e metadados do BOX.DAT, ICON.DAT e META.DAT
+159|Limpar o filtro e mostrar todos os itens
+160|Limpando arquivos DAT
+161|Clique em
+162|Clique no botão Assign/Manage na coluna Artwork para definir a capa de um jogo. Clique no botão Folder Tools e abra a aba Folder Artwork para definir a capa mostrada ao passar por uma pasta no modo Folders.
+163|Clique no botão Folder Tools e abra a aba Batch Folder Move/Rename para reorganizar as pastas em árvore. Clique duas vezes para renomear, arraste para mudar de pasta, clique com o botão direito para ordenar o conteúdo de uma pasta.
+164|Clonar
+167|Fechar e ser lembrado na próxima vez que o programa abrir
+168|Fechar o assistente sem atualizar
+169|Fechar esta prévia da capa
+170|Fechar este aviso
+171|Fechar janela
+172|Fechar sem atribuir
+173|Fechar sem atribuir um caminho de pasta
+174|Fechar sem salvar as alterações
+175|Compactado
+176|Arquivo compactado
+177|Conteúdo de {0} pasta(s) ordenado pelo título.
+178|Menu de contexto → Assign Folder Path para organizar um ou mais jogos numa pasta. Assign Additional Folder Paths coloca um jogo em até cinco pastas adicionais.
+179|Menu de contexto → Auto Rename
+180|Continuar
+181|Continuar mesmo com o aviso
+182|Continuar para o download
+183|Conversão
+184|Formato de conversão
+185|A conversão parece ter dado certo, mas o arquivo de saída não foi encontrado
+186|A conversão falhou: {0}
+187|Conversão concluída
+188|A conversão passou de 5 minutos e foi interrompida
+189|A conversão foi cancelada
+190|Converte um arquivo de vídeo (MP4, MKV, AVI...) numa prévia que o openMenu toca no lugar da capa deste jogo
+191|Convertendo música
+192|Convertendo vídeo
+193|Para converter vídeos é preciso o ffmpeg.\n\nColoque ffmpeg e ffprobe na pasta tools/ffmpeg ao lado do GD MENU Card Manager, ou instale o ffmpeg para que ele esteja no PATH.
+194|Para converter vídeos é preciso o ffmpeg.\n\nColoque ffmpeg.exe e ffprobe.exe na pasta tools\\ffmpeg ao lado do GD MENU Card Manager, ou instale o ffmpeg para que ele esteja no PATH (por exemplo: winget install ffmpeg).
+195|Convertendo {0} para o openMenu...
+196|Convertendo {0} de CUE para CCD...
+197|Convertendo {0} de CUE para CDI...
+198|Convertendo {0} para CDI...
+199|Convertendo {0} para ADPCM do Dreamcast...
+200|Convertendo {0} para GDI...
+202|Convertendo/reduzindo {0}...
+203|Copiar nome de
+204|Copiando {0}...
+205|Copiando/reduzindo {0}...
+206|Não foi possível procurar atualizações. Verifique sua conexão com a internet.
+207|Não foi possível extrair o arquivo tar.gz. Verifique se o 'tar' está disponível no sistema.
+208|Não foram encontrados os arquivos do programa no arquivo extraído.
+209|Os arquivos DAT do openMenu não foram encontrados no cartão SD. Verifique se o cartão tem uma imagem do openMenu na pasta 01.
+210|Não foi possível ler o IP.BIN
+211|Criar o GDEMU.INI com os tempos do modelo escolhido
+212|Créditos
+214|Pasta do item no cartão SD
+215|Posição atual = {0}
+216|Atual: BGM.ADP
+217|Atual: {0} (convertido {1})
+218|Ferramentas de DAT
+219|Ferramentas de DAT (modo openMenu)
+220|Os arquivos DAT foram substituídos pelos do cartão SD.
+221|Arquivo de dados: {0}
+224|Decida se só as entradas que faltam nos DATs atuais devem ser importadas, ou se todas devem ser importadas, substituindo o que já existe. Depois clique em
+225|Descompactando {0} para CDI...
+226|Descompactando {0} para GDI...
+227|Descompactando {0}...
+228|Descompactando/reduzindo {0}...
+229|Estilo e tema padrão
+230|Estilo/tema padrão ao ligar e música de fundo do disco do openMenu
+231|Estilo e tema padrão aplicados.\n\nAs alterações valem depois de clicar em \"Save Changes\" na janela principal.
+232|Apagar
+233|Apagar capa
+234|Apagar entrada
+235|Apagar capa da pasta
+236|Apagar a capa do serial '{0}'?
+237|Apagar a capa da pasta '{0}'?
+238|Apagar a capa sem jogo de '{0}'? Não dá para desfazer depois que os DATs forem salvos.
+246|Detectado como: {0}
+248|Nenhuma faixa encontrada.
+249|Modelos diferentes de GDEMU precisam de tempos diferentes para funcionar bem.
+250|Disco
+251|Migração do banco de discos
+252|Opções da imagem de disco
+253|Tipo de disco: {0}
+254|O tipo de disco não é Game
+255|Disco: {0}
+257|Descartar todas as capas e metadados do BOX.DAT, ICON.DAT e META.DAT (os DATs atuais são copiados antes)
+258|Descartar todas as alterações de pastas pendentes e fechar
+259|Isso descarta as alterações de capa não salvas da lista de jogos e remove todas as entradas salvas.

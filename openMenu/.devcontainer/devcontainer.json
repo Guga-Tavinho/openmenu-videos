@@ -1,0 +1,20 @@
+{
+  "name": "Dreamcast Dev",
+  "build": {
+    "dockerfile": "../docker/Dockerfile",
+    "context": "../docker"
+  },
+
+  "runArgs": [ "--userns=host" ],
+
+  "containerEnv": { "HOME": "/home/dev" },
+  
+  "remoteUser": "dev",
+
+  "customizations": {
+    "vscode": {
+      "settings": {},
+      "extensions": [ "ms-vscode.cpptools" ]
+    }
+  }
+}

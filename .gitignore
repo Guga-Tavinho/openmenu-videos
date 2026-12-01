@@ -1,0 +1,20 @@
+# Saídas de compilação e arquivos de teste
+cmake-build-*/
+bin/
+obj/
+_releases/
+__pycache__/
+*.pyc
+gdi_teste/
+samples/
+emulador/
+*.log
+.dotnet/
+
+# Arquivos de capas grandes (vêm no .zip da Release, como no projeto original)
+CardManager/src/GDMENUCardManager.Core/tools/openMenu/menu_data/BOX.DAT
+CardManager/src/GDMENUCardManager.Core/tools/openMenu/menu_data/ICON.DAT
+
+# Vídeos convertidos de teste
+VIDEO.DAT
+*.OMV

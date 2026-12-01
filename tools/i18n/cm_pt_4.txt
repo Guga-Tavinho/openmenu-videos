@@ -1,0 +1,204 @@
+761|Remover do nome os sufixos no estilo TOSEC (ex.: região, versão, marcas de dump)
+762|Estilo
+763|Formatos suportados
+765|Pasta temp.
+766|Os arquivos DAT da pasta \"tools/openMenu/menu_data\" são usados sempre que o openMenu é refeito e salvo no cartão SD do GDEMU.\n\nMas há situações em que o usuário quer substituí-los na hora pelos arquivos DAT usados para gerar o openMenu do cartão SD. Por exemplo, um usuário de macOS que não pode usar a atualização automática e está vindo de uma versão anterior do openMenu Virtual Folder Bundle provavelmente já tem capas personalizadas.\n\nEsses usuários podem copiar os DATs da pasta \"tools/openMenu/menu_data\" da versão anterior do GD MENU Card Manager para a pasta \"menu_data\" da versão atual, mas esta ferramenta faz isso automaticamente usando o próprio cartão SD como origem.
+767|Os arquivos DAT da pasta \"tools\\openMenu\\menu_data\" são usados sempre que o openMenu é refeito e salvo no cartão SD do GDEMU.
+768|Os arquivos DAT da pasta \"tools\\openMenu\\menu_data\" são usados sempre que o openMenu é refeito e salvo no cartão SD do GDEMU.\n\nMas há situações em que o usuário quer substituí-los na hora pelos arquivos DAT usados para gerar o openMenu do cartão SD. Por exemplo, um usuário de macOS que não pode usar a atualização automática e está vindo de uma versão anterior do openMenu Virtual Folder Bundle provavelmente já tem capas personalizadas.\n\nEsses usuários podem copiar os DATs da pasta \"tools\\openMenu\\menu_data\" da versão anterior do GD MENU Card Manager para a pasta \"menu_data\" da versão atual, mas esta ferramenta faz isso automaticamente usando o próprio cartão SD como origem.
+769|O cartão SD não está mais acessível em \"{0}\".\n\nConecte o cartão SD de novo e tente outra vez.
+770|A ordem dos itens no arquivo compactado é inválida.
+771|O áudio não cabe em um setor por quadro. Aumente o fps ou diminua a taxa do áudio.
+772|O cartão aceita no máximo 9998 jogos mais o menu.
+773|As pastas do cartão não puderam ser gravadas em ordem numérica depois de {0} tentativas.\n\nTodas as pastas estão no lugar e o cartão funciona normalmente. Só a ordem em que o cartão as guarda ficou bagunçada.
+774|A imagem convertida tem um tamanho inesperado: {0}
+775|Não foi possível criar o banco de dados. O cartão foi carregado sem migrar.\n\n{0}
+776|O arquivo do banco de dados em \"{0}\" não passou na verificação depois de gravado.\n\nA migração foi cancelada.
+777|O disco não tem arquivos para preservar.
+778|O tipo de disco é inválido.
+779|A imagem extraída do arquivo compactado precisa ser convertida.
+780|A imagem extraída do arquivo compactado não foi reconhecida.
+781|Não foi possível aplicar o patch de região nestas imagens, então os valores de região foram revertidos:\n\n{0}
+782|Os arquivos ou pastas abaixo estão em uso e não podem ser alterados.
+783|As pastas abaixo precisam ser apagadas.\nConfirmar exclusão?\n\n{0}
+784|Os seriais abaixo foram ajustados para compatibilidade com o openMenu.
+785|A lista de jogos não pode mudar durante o salvamento.
+786|A lista de jogos mudou durante o salvamento. Carregue o cartão de novo para conferir as pastas gravadas.
+787|A imagem do menu gerada não foi reconhecida.
+788|O destino do menu tem um jogo não reconhecido: {0}
+789|A origem no cartão não é uma pasta numerada única: {0}. Carregue o cartão de novo antes de salvar.
+790|A pasta de saída precisa ser diferente da pasta de origem.
+791|O caminho de saída aponta para um arquivo de entrada.
+792|O caminho não é uma preparação incompleta registrada: {0}
+793|A gravação anterior do cartão não terminou.
+794|A pasta temporária registrada está ocupada por um arquivo: {0}
+795|A mesma origem aparece mais de uma vez: {0}
+796|O salvamento tem gravações pendentes: {0}
+797|Não foi possível verificar o banco de dados salvo: {0}
+798|O jogo salvo tem um local pendente: {0}, esperado {1}
+799|A imagem salva está faltando ou vazia: {0}
+800|O item escolhido do arquivo compactado não está mais disponível.
+801|O cartão escolhido não pode mudar durante uma operação.
+802|O arquivo escolhido não tem áudio.
+803|A pasta escolhida não parece ser um cartão SD do GDEMU.\n\nNão foram encontrados o arquivo GDEMU.INI nem pastas numeradas (01, 02 etc.).\n\nVocê pode continuar, mas a pasta pode não funcionar como esperado.
+804|A faixa escolhida é convertida para ADPCM do Dreamcast a 44,1 kHz (cerca de 2,65 MB por minuto de áudio) e guardada dentro da imagem do menu. Use
+805|A faixa escolhida é convertida para ADPCM do Dreamcast a 44,1 kHz (cerca de 2,65 MB por minuto de áudio) e guardada dentro da imagem do menu. Use \"Browse\" para escolher um arquivo WAV, MP3, OGG ou FLAC e clique em \"Apply\". A música pode ser ligada e desligada no console pela opção \"Play BGM\" do openMenu.\n\nAs alterações valem depois de clicar em \"Save Changes\" na janela principal.
+806|A faixa escolhida tem mais de uma hora, longa demais para música de menu.
+807|O arquivo de configurações é somente leitura e não pode ser alterado.
+808|O disco reduzido não foi relido corretamente e pode estar incompleto.
+809|O descritor de volume não tem registro de pasta raiz.
+810|As {0} imagens selecionadas serão ordenadas em ordem alfanumérica pelo título.\n\nDeseja continuar?
+811|As {0} imagens selecionadas serão ordenadas em ordem alfanumérica pela combinação de pasta e título.\n\nDeseja continuar?
+812|Tema
+813|Tema que o openMenu aplica ao ligar
+814|Estas imagens estão no formato GDI antigo e de vida curta do Redump, que não é suportado:\n\n{0}\n\n{1}
+815|Estas imagens usam o formato GDI antigo do Redump, que não é suportado, e não podem ser salvas:\n\n{0}\n\nRemova-as da lista de jogos e tente de novo.
+816|Este CHD contém uma imagem de CD-ROM, que não é suportada. Só arquivos CHD de GD-ROM são suportados. Use os arquivos CDI ou CUE/BIN originais.
+817|Este CHD precisa de um CHD pai. CHDs delta/diff não são suportados. Use um CHD completo (merged).
+818|Este CHD não é uma imagem de GD-ROM. Use ConvertToCueBin para CHDs de CD-ROM.
+819|Este cartão SD guarda os metadados dos jogos como arquivos de texto separados dentro de cada\n                pasta numerada. O GD MENU Card Manager agora também usa um único arquivo de banco de dados DISCDB.JSON\n                na raiz do cartão SD.
+820|Este cartão SD guarda os metadados dos jogos como arquivos de texto separados dentro de cada pasta numerada. O GD MENU Card Manager agora também usa um único arquivo de banco de dados DISCDB.JSON na raiz do cartão SD.
+821|Esta imagem está no formato GDI antigo e de vida curta do Redump, que não é suportado.\n\n{0}
+822|Esta imagem usa o formato GDI antigo do Redump, que não é suportado, e não pode ser salva:\n\n{0}
+823|Este arquivo não tem vídeo.
+824|Este caminho de pasta já está atribuído a esta imagem como caminho adicional.
+825|Este caminho de pasta já está atribuído a esta imagem.
+826|Este não é um CUE/BIN de GD-ROM. Use o redump2cdi para imagens de CD-ROM.
+827|Esta não é uma textura PVR válida.
+828|Esta migração não muda nada no funcionamento do openMenu e\n                só serve para acelerar a leitura do cartão SD no GD MENU Card Manager. Clique em\n                Cancelar para carregar o cartão sem migrar e ser perguntado de novo na próxima vez.
+829|Esta migração não muda nada no funcionamento do openMenu e só serve para acelerar a leitura do cartão SD no GD MENU Card Manager. Clique em Cancelar para carregar o cartão sem migrar e ser perguntado de novo na próxima vez.
+830|Este processo não pode ser pulado. Dependendo da quantidade de jogos e\n                da velocidade da unidade, pode levar alguns minutos.
+831|Este processo não pode ser pulado. Dependendo da quantidade de jogos e da velocidade da unidade, pode levar alguns minutos.
+832|Esta versão não pode ser atualizada automaticamente.
+833|Isso vai fazer backup dos DATs atuais e mesclar as entradas da pasta escolhida.\n\nContinuar?
+834|Isso vai fazer backup dos DATs atuais e substituí-los pelos da imagem do openMenu no cartão SD.\n\nContinuar?
+835|Isso vai fazer backup dos DATs atuais e depois apagar TODAS as capas e metadados.\n\nNão dá para desfazer. Continuar?
+836|Grade de capas em três colunas
+837|Título
+838|Título / Maiúsculas / Minúsculas
+839|Iniciais maiúsculas
+841|Título: {0}
+842|Para atualizar, baixe o pacote da versão no repositório do GitHub:
+843|A faixa não existe na imagem de disco
+844|Arquivo da faixa não encontrado: {0}
+845|A faixa {0} usa um tamanho de setor não suportado: {1}.
+846|Faixa {0}.
+848|Tipo
+849|Não foi possível encontrar ou ler o arquivo
+850|Não foi possível abrir este formato de imagem
+851|Capas sem dono (pastas que não existem mais)
+852|Desmarque os que quiser voltar ao serial original.
+853|Desfazer
+854|Desfazer a última alteração
+855|Desfazer a última alteração
+856|Desfazer/Refazer
+857|Ainda há registros ou pastas de salvamento pendentes: {0}
+858|Pasta desconhecida
+859|Linha desconhecida \"{0}\" na linha {1}
+860|Modo de faixa desconhecido {0}
+861|A não ser que você tenha comprado o GDEMU direto do criador, é muito provável que o seu seja um clone.
+862|Desmarcar todos os jogos da lista
+863|Dados não reconhecidos na área temporária de salvamento: {0}
+864|Registro de recuperação de save não reconhecido: {0}
+865|Pastas de jogos não registradas foram preservadas. Confira essas pastas antes de salvar:\n\n{0}
+866|Área temporária de salvamento não registrada preservada: {0}, {1}
+867|Área temporária de salvamento pendente: {0}
+868|Versão de CHD não suportada: {0}
+870|Profundidade de bits de WAV não suportada: {0}
+871|Formato de áudio não suportado: {0}
+872|Profundidade de bits de WAV float não suportada: {0}
+873|Formato não suportado ou arquivo de dados não encontrado: {0}
+874|Tipo de subcanal não suportado
+877|Tipo de faixa não suportado
+878|Atualização disponível
+879|Atualizar agora
+880|Assistente de atualização
+881|A atualização falhou: {0}
+882|Atualização pronta para instalar.\n\nO programa vai fechar e abrir de novo sozinho.
+883|Atualizando arquivos DAT...
+884|Atualizando o VIDEO.DAT...
+885|Maiúsculas
+886|Usar
+888|Usar lista de bloqueio (recomendado)
+889|Usar gdMenu
+890|Usar openMenu
+892|Usar os tempos de um GDEMU clone (recomendado para a maioria)
+893|Usar os tempos de um GDEMU original comprado direto do criador
+894|Usando o _info do IP.BIN
+895|Usando o nome do arquivo da imagem
+896|Usando o nome da pasta no computador
+899|Patch de VGA
+901|Várias tarefas de manutenção dos arquivos DAT
+902|Várias opções de modificação da imagem de disco
+903|Versão: {0}
+904|Arquivos de vídeo
+905|Arquivos de vídeo|*{0}
+907|O tamanho do vídeo precisa ser 64, 128 ou 256.
+908|Ver
+909|Ver lista de mudanças
+910|Ver informações do arquivo
+911|Ver a capa guardada
+912|O arquivo WAV é grande demais para converter.
+913|Esperar o salvamento
+914|Avisar ao ligar quando nenhum adaptador SD serial for encontrado
+915|Aviso
+916|Aviso: o backup falhou ({0}), mas o BOX.DAT foi salvo.
+917|Aviso: o backup falhou ({0}), mas o FOLDRART.DAT foi salvo.
+918|Aviso: o backup falhou ({0}), mas o ICON.DAT foi salvo.
+919|Aviso: o backup falhou ({0}), mas o META.DAT foi salvo.
+920|Aviso: {0} não foi importado. Os dados de subcanal separados não serão incluídos.
+921|Quando os metadados devem ser lidos?
+922|Esses usuários podem copiar os DATs da pasta \"tools\\openMenu\\menu_data\" da versão anterior do GD MENU Card Manager para a pasta \"menu_data\" da versão atual, mas esta ferramenta faz isso automaticamente usando o próprio cartão SD como origem.
+923|Deseja atualizar agora? Um assistente vai mostrar as opções para preservar seus arquivos atuais.
+924|Gravar o estilo e tema escolhidos no disco do menu para o openMenu aplicá-los ao ligar
+925|Você já está usando a versão mais recente.
+926|Há alterações de pastas não aplicadas. Descartar?
+927|Há alterações não salvas. Descartar?
+928|Há alterações não salvas. Salvar antes de navegar?
+929|Seu cartão SD tem jogos adicionados por uma versão antiga deste\n                programa (ou por outra ferramenta). Falta a esses jogos o cache de\n                metadados necessário para funcionar direito.
+930|Seu cartão SD tem jogos adicionados por uma versão antiga deste programa (ou por outra ferramenta). Falta a esses jogos o cache de metadados necessário para funcionar direito.
+931|As imagens serão ordenadas em ordem alfanumérica pelo título.\n\nDeseja continuar?
+932|As imagens serão ordenadas em ordem alfanumérica pela combinação de pasta e título.\n\nDeseja continuar?
+933|[+] ou arrastar e soltar
+934|[-] ou tecla Delete
+935|[Item {0}]
+937|Botão [Sort List]
+939|[e mais {0} pastas]
+946|disco cheio
+948|ex.: Jogos\\Ação\\US
+950|O ffmpeg não foi encontrado. Coloque ffmpeg.exe e ffprobe.exe na pasta tools\\ffmpeg ao lado do GD MENU Card Manager, ou instale o ffmpeg para que ele esteja no PATH.
+951|O ffprobe não conseguiu ler este arquivo: {0}
+956|para capas de pastas.
+957|para capas de jogos e
+961| na janela principal.
+962|espaço em disco insuficiente
+970|sem som
+971|sem espaço
+972|espaço insuficiente
+976|Ferramenta redump2cdi não encontrada em: {0}
+979|para fazer a operação.
+980|para escolher um arquivo WAV, MP3, OGG ou FLAC e depois clique em
+981|para escolher uma pasta com BOX.DAT ou META.DAT (ou os dois); o ICON.DAT é gerado automaticamente a partir do BOX.DAT.
+984|provavelmente já tem capas personalizadas.
+986|{0}\nERRO: {1}
+987|{0} (ordenação pendente)
+988|{0} - não é um arquivo local
+989|{0} imagens de disco
+990|{0} imagem(ns) atualizada(s) em {1} pasta(s).
+991|{0} imagens de disco não têm Serial ID.
+992|{0} baixados
+993|{0} item(ns) renomeado(s)
+994|{0} s, {1} qps, {2}, {3}
+998|{sdPath}\".\n\nConecte o cartão SD de novo e tente outra vez.
+999|• Adiciona os jogos na hora usando o nome do arquivo compactado.
+1000|• Tenta ler os metadados antes de adicionar os jogos.
+1001|• Guardar os metadados para carregar mais rápido depois
+1002|• Criar o DISCDB.JSON na raiz do cartão SD.
+1003|• Acelerar muito a leitura do cartão SD.
+1004|• Garantir que os Serial IDs apareçam certos para achar as capas
+1005|• Se a leitura falhar, títulos e caminhos de pasta ainda podem ser editados.
+1006|• Manter os arquivos de texto antigos para compatibilidade com outras ferramentas.
+1007|• Ler as propriedades de cada imagem de disco
+1008|• Lê os metadados depois da extração completa quando você clica em
+1009|• Lê os metadados depois da extração completa quando você clica em \"Save Changes\".
+1010|• Até lá, só títulos e caminhos de pasta das imagens podem ser editados.
+1011|• Quando a leitura dá certo, os campos suportados podem ser editados na hora.

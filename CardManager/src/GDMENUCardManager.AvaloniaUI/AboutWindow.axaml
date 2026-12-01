@@ -1,0 +1,231 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="680" d:DesignHeight="400"
+        x:Class="GDMENUCardManager.AboutWindow"
+        Title="About" SizeToContent="Height" Width="680" CanResize="False" CanMinimize="False"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="15">
+        <StackPanel>
+            <!-- Header -->
+            <TextBlock FontWeight="Bold" FontSize="16">GD MENU Card Manager - by Sonik (ateam version)</TextBlock>
+            <TextBlock Margin="0,2,0,0">A tool to manage a GDEMU SD card and its contents</TextBlock>
+            <TextBlock Margin="0,8,0,0" Foreground="Blue" TextDecorations="Underline"
+                       Cursor="Hand" PointerPressed="LinkText_PointerPressed">https://github.com/DerekPascarella/openMenu-Virtual-Folder-Bundle</TextBlock>
+
+            <Rectangle Fill="Gray" Height="1" Margin="0,12"/>
+
+            <!-- Two-column content -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Vertical separator -->
+                <Rectangle Grid.Column="1" Width="1" Fill="Gray" HorizontalAlignment="Center"/>
+
+                <!-- Left Column -->
+                <StackPanel Grid.Column="0">
+                    <!-- Supported Formats -->
+                    <TextBlock FontWeight="Bold" TextWrapping="Wrap">Supported Formats</TextBlock>
+                    <Grid Margin="0,4,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" FontWeight="SemiBold">Image</TextBlock>
+                        <TextBlock Grid.Row="0" Grid.Column="1">GDI, CDI, CCD, MDS, CUE/BIN</TextBlock>
+                        <TextBlock Grid.Row="1" Grid.Column="0" FontWeight="SemiBold">Compressed</TextBlock>
+                        <TextBlock Grid.Row="1" Grid.Column="1">7Z, CHD, RAR, ZIP</TextBlock>
+                    </Grid>
+
+                    <Rectangle Fill="Gray" Height="1" Margin="0,12"/>
+
+                    <!-- Keyboard Shortcuts -->
+                    <TextBlock FontWeight="Bold" TextWrapping="Wrap">Keyboard Shortcuts</TextBlock>
+                    <Grid Margin="0,4,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" FontWeight="SemiBold">Delete</TextBlock>
+                        <TextBlock Grid.Row="0" Grid.Column="1">Remove selected item(s)</TextBlock>
+                        <TextBlock Grid.Row="1" Grid.Column="0" FontWeight="SemiBold">Escape</TextBlock>
+                        <TextBlock Grid.Row="1" Grid.Column="1">Close window</TextBlock>
+                        <TextBlock Grid.Row="2" Grid.Column="0" FontWeight="SemiBold">F2</TextBlock>
+                        <TextBlock Grid.Row="2" Grid.Column="1">Rename selected item</TextBlock>
+                        <TextBlock Grid.Row="3" Grid.Column="0" FontWeight="SemiBold">Ctrl+Z/Y</TextBlock>
+                        <TextBlock Grid.Row="3" Grid.Column="1">Undo/Redo</TextBlock>
+                    </Grid>
+
+                    <Rectangle Fill="Gray" Height="1" Margin="0,12"/>
+
+                    <!-- Managing Games -->
+                    <TextBlock FontWeight="Bold" TextWrapping="Wrap">Managing Games</TextBlock>
+                    <Grid Margin="0,4,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" FontWeight="SemiBold">Add</TextBlock>
+                        <TextBlock Grid.Row="0" Grid.Column="1">[+] or drag and drop</TextBlock>
+                        <TextBlock Grid.Row="1" Grid.Column="0" FontWeight="SemiBold">Remove</TextBlock>
+                        <TextBlock Grid.Row="1" Grid.Column="1">[-] or Delete key</TextBlock>
+                        <TextBlock Grid.Row="2" Grid.Column="0" FontWeight="SemiBold">Reorder</TextBlock>
+                        <TextBlock Grid.Row="2" Grid.Column="1">Drag and drop or up/down buttons</TextBlock>
+                        <TextBlock Grid.Row="3" Grid.Column="0" FontWeight="SemiBold">Sort</TextBlock>
+                        <TextBlock Grid.Row="3" Grid.Column="1">[Sort List] button</TextBlock>
+                    </Grid>
+
+                    <Rectangle Fill="Gray" Height="1" Margin="0,12"/>
+
+                    <!-- Renaming -->
+                    <TextBlock FontWeight="Bold" TextWrapping="Wrap">Single or Bulk Renaming</TextBlock>
+                    <Grid Margin="0,4,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" FontWeight="SemiBold">Manual</TextBlock>
+                        <TextBlock Grid.Row="0" Grid.Column="1">Double-click, F2, or context menu</TextBlock>
+                        <TextBlock Grid.Row="1" Grid.Column="0" FontWeight="SemiBold">Auto</TextBlock>
+                        <TextBlock Grid.Row="1" Grid.Column="1">Context menu → Auto Rename</TextBlock>
+                        <TextBlock Grid.Row="2" Grid.Column="0" FontWeight="SemiBold">Case</TextBlock>
+                        <TextBlock Grid.Row="2" Grid.Column="1">Title / Upper / Lower case</TextBlock>
+                    </Grid>
+
+                    <Rectangle Fill="Gray" Height="1" Margin="0,12"/>
+
+                    <!-- Folder Paths -->
+                    <TextBlock FontWeight="Bold" TextWrapping="Wrap">Folder Paths (openMenu mode)</TextBlock>
+                    <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">Context menu → Assign Folder Path to organize one or more games into a folder. Assign Additional Folder Paths to place a single game in up to five additional folders.</TextBlock>
+
+                    <Rectangle Fill="Gray" Height="1" Margin="0,12"/>
+
+                    <!-- Menu Options -->
+                    <TextBlock FontWeight="Bold" TextWrapping="Wrap">Menu Options (openMenu mode)</TextBlock>
+                    <Grid Margin="0,4,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" FontWeight="SemiBold">Style</TextBlock>
+                        <TextBlock Grid.Row="0" Grid.Column="1">Force a default boot style and theme</TextBlock>
+                        <TextBlock Grid.Row="1" Grid.Column="0" FontWeight="SemiBold">Music</TextBlock>
+                        <TextBlock Grid.Row="1" Grid.Column="1">Looping background music</TextBlock>
+                        <TextBlock Grid.Row="2" Grid.Column="0" FontWeight="SemiBold">Misc</TextBlock>
+                        <TextBlock Grid.Row="2" Grid.Column="1">Serial SD card adapter warning</TextBlock>
+                    </Grid>
+
+                </StackPanel>
+
+                <!-- Right Column -->
+                <StackPanel Grid.Column="2">
+                    <!-- Artwork -->
+                    <TextBlock FontWeight="Bold" TextWrapping="Wrap">Artwork (openMenu mode)</TextBlock>
+                    <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">Click Assign/Manage button in the Artwork column to set a game's box art. Click Folder Tools button and open the Folder Artwork tab to set artwork shown when hovering a folder in Folders view mode.</TextBlock>
+
+                    <Rectangle Fill="Gray" Height="1" Margin="0,12"/>
+
+                    <!-- Batch Folder Move/Rename -->
+                    <TextBlock FontWeight="Bold" TextWrapping="Wrap">Batch Folder Move/Rename (openMenu mode)</TextBlock>
+                    <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">Click Folder Tools button and open the Batch Folder Move/Rename tab to reorganize folder hierarchy via tree view. Double-click to rename, drag to reparent, right-click to sort a folder's contents.</TextBlock>
+
+                    <Rectangle Fill="Gray" Height="1" Margin="0,12"/>
+
+                    <!-- DAT Tools -->
+                    <TextBlock FontWeight="Bold" TextWrapping="Wrap">DAT Tools (openMenu mode)</TextBlock>
+                    <TextBlock Margin="0,4,0,0">Import DAT Entries from external folder</TextBlock>
+                    <TextBlock>Export Artwork to PNG files</TextBlock>
+                    <TextBlock>Clear All DAT Entries</TextBlock>
+                    <TextBlock>Overwrite DATs with SD card's DAT files</TextBlock>
+
+                    <Rectangle Fill="Gray" Height="1" Margin="0,12"/>
+
+                    <!-- Disc Image Options -->
+                    <TextBlock FontWeight="Bold" TextWrapping="Wrap">Disc Image Options</TextBlock>
+                    <Grid Margin="0,4,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" FontWeight="SemiBold">GDI Shrink</TextBlock>
+                        <TextBlock Grid.Row="0" Grid.Column="1">Reduce image size</TextBlock>
+                        <TextBlock Grid.Row="1" Grid.Column="0" FontWeight="SemiBold">VGA Patch</TextBlock>
+                        <TextBlock Grid.Row="1" Grid.Column="1">Force VGA output</TextBlock>
+                        <TextBlock Grid.Row="2" Grid.Column="0" FontWeight="SemiBold">Region-Free</TextBlock>
+                        <TextBlock Grid.Row="2" Grid.Column="1">Boot out-of-region games</TextBlock>
+                        <TextBlock Grid.Row="3" Grid.Column="0" FontWeight="SemiBold">Conversion</TextBlock>
+                        <TextBlock Grid.Row="3" Grid.Column="1">CCD/IMG/SUB or CDI format</TextBlock>
+                    </Grid>
+
+                    <Rectangle Fill="Gray" Height="1" Margin="0,12"/>
+
+                    <!-- Save Options -->
+                    <TextBlock FontWeight="Bold" TextWrapping="Wrap">Save Options</TextBlock>
+                    <Grid Margin="0,4,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" FontWeight="SemiBold">Lock Check</TextBlock>
+                        <TextBlock Grid.Row="0" Grid.Column="1" TextWrapping="Wrap">Before saving, checks for files locked by another process (e.g., file browser, antivirus).</TextBlock>
+                        <TextBlock Grid.Row="1" Grid.Column="0" FontWeight="SemiBold" Margin="0,4,0,0">FAT Sort</TextBlock>
+                        <TextBlock Grid.Row="1" Grid.Column="1" TextWrapping="Wrap" Margin="0,4,0,0">After saving, sorts the root directory into numeric order. Not required by GDEMU.</TextBlock>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+
+            <Rectangle Fill="Gray" Height="1" Margin="0,12"/>
+
+            <!-- Credits -->
+            <TextBlock FontWeight="Bold" TextWrapping="Wrap">Credits</TextBlock>
+            <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">GDEMU - Deunan; gdMenu - neuroacid; openMenu - mrneo240; GdiBuilder - Paul Kratt; GdiShrink - FamilyGuy; Aaru - Natalia Portillo; PuyoTools - Nick Woronekin; Redump2CDI - darc; gdidrop - feyris-tan; libchdr - Romain Tisserand; ImageSharp - SixLabors; ClosedXML - Jan Havlíček; SharpCompress - Adam Hathcock</TextBlock>
+        </StackPanel>
+
+        <!-- Check for Updates button (top-right, rendered after StackPanel so it's on top for clicks) -->
+        <Button Content="Check for Updates" Click="CheckForUpdatesButton_Click"
+                HorizontalAlignment="Right" VerticalAlignment="Top"
+                Height="28" Padding="12 0"
+                ToolTip.Tip="Check GitHub for a newer version of openMenu Virtual Folder Bundle"/>
+    </Grid>
+</Window>

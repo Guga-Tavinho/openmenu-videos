@@ -1,0 +1,192 @@
+260|Isso descarta as alterações de capa não salvas da lista de jogos e remove todas as entradas salvas.\n\nAntes de começar, os DATs que estão na pasta \"tools\\openMenu\\menu_data\" serão copiados para a pasta \"dat_backups\".\n\nClique em \"Clear DATs\" para fazer a operação.
+261|Isso descarta as alterações de capa não salvas da lista de jogos e remove todas as entradas salvas.\n\nAntes de começar, os DATs que estão em {0} serão copiados para a pasta {1}.\n\nClique em \"Clear DATs\" para fazer a operação.
+262|Clique duas vezes para renomear pastas. Arraste pastas para mudá-las de lugar. Clique com o botão direito numa pasta para ordenar o conteúdo. As alterações valem quando você clicar em
+263|Clique duas vezes para renomear pastas. Arraste pastas para mudá-las de lugar. Clique com o botão direito numa pasta para ordenar o conteúdo. As alterações valem quando você clicar em Apply Changes.
+264|Clique duas vezes, F2 ou menu de contexto
+265|Baixar e instalar a atualização
+266|Velocidade do download: {0}
+267|Baixando a atualização {0}...
+268|Arrastar e soltar ou botões para cima/baixo
+269|Imagem GDI do Dreamcast
+271|Campo duplicado do banco de dados no registro de recuperação de save.
+272|Campo duplicado no registro de recuperação de save: {0}
+273|ERRO: descritor de volume primário não encontrado
+274|A cada inicialização, o openMenu vai aplicar o estilo e o tema escolhidos abaixo no lugar dos salvos no VMU ou no cartão SD serial. Isso pode ser desligado no console pela opção \"Honor Menu Defaults\" do openMenu.
+275|A cada inicialização, o openMenu vai aplicar o estilo e o tema escolhidos abaixo no lugar dos salvos no VMU ou no cartão SD serial. Isso pode ser desligado no console pela opção \"Honor Menu Defaults\" do openMenu.\n\nAs alterações valem depois de clicar em \"Save Changes\" na janela principal.
+276|Editar título
+277|Editar a capa atribuída
+278|Editar {0}
+279|Editar {0} itens
+280|Disponível de fato: {0}
+281|Ligar música de fundo
+283|Erro ao ler o arquivo: {0}
+284|Erro ao executar o redump2cdi: {0}
+285|Erro: {0}
+287|Exceção ao identificar o arquivo de imagem {0}
+288|Exceção: {0}
+289|Sair do programa sem analisar
+290|A pasta de save esperada não existe: {0}
+291|Exportar capas para arquivos PNG
+292|Exportar capas para PNG
+293|Exportar todas as capas atribuídas (incluindo alterações não salvas) como PNG para a pasta de destino
+294|Exportar todas as capas atribuídas, incluindo as alterações desta sessão, para arquivos PNG
+295|A exportação falhou: {0}
+296|{0} capa(s) exportada(s) para PNG.
+297|Exportando capas
+298|Extraindo os DATs do cartão SD...
+299|Extraindo a atualização...
+300|Ordenação FAT
+301|Arquivo FOLDRART.DAT não encontrado
+302|Falha ao limpar as entradas dos DATs: {0}
+303|Falha ao converter CHD para CUE/BIN: {0}
+304|Falha ao converter CHD para GDI: {0}
+305|Falha ao converter CUE/BIN para CDI: {0}
+306|Falha ao converter {0} para CDI: {1}
+307|Falha ao converter {0} para GDI: {1}
+308|Falha ao criar o BOX.DAT: {0}
+309|Falha ao criar os arquivos DAT: {0}
+310|Falha ao criar o backup: {0}
+311|Falha ao gerar o ICON.DAT: {0}
+312|Falha ao carregar o BOX.DAT de origem: {0}
+313|Falha ao carregar o META.DAT de origem: {0}
+314|Falha ao abrir o arquivo CHD: {0} ({1})
+315|Falha ao substituir os DATs pelos do cartão SD: {0}
+316|Falha ao ler o cabeçalho do CHD
+317|Falha ao ler o bloco {0} do CHD: {1}
+318|Falha ao gerar de novo o ICON.DAT: {0}
+319|Falha ao salvar o BOX.DAT: {0}
+320|Falha ao salvar o FOLDRART.DAT: {0}
+321|Falha ao salvar o ICON.DAT: {0}
+322|Falha ao salvar o META.DAT: {0}
+323|Falha ao reduzir {0}: {1}
+324|Falha ao salvar no cartão SD.\n\nErro: {0}
+325|Recurso não suportado por este formato de imagem
+326|Arquivo
+327|Informações do arquivo
+328|Arquivo não encontrado
+329|Arquivo não encontrado: {0}
+330|Arquivo pequeno demais para o cabeçalho
+331|Arquivo truncado: não cabem todos os cabeçalhos
+332|Verificar arquivos/pastas travados
+333|Arquivo: {0}
+334|Arquivos em uso
+335|Filtrar por título ou serial
+336|Filtro: {0}
+337|Configuração inicial
+338|Pasta
+339|Capas de pasta
+340|Capa da pasta - {0}
+341|Hierarquia de pastas
+342|Ordem das pastas
+343|Caminho da pasta
+344|Caminho da pasta 1:
+345|Caminho da pasta {0}:
+346|Caminho da pasta:
+347|Caminhos de pasta (modo openMenu)
+348|Ferramentas de pastas
+349|Capas de pasta e ferramentas para mover/renomear pastas em lote
+350|Navegação por pastas com capas
+351|O caminho da pasta não pode ser vazio
+352|Colisão de hash de caminho de pasta: \"{0}\" e \"{1}\" têm a chave {2}. Renomeie uma das pastas para contornar.
+354|Pasta: {0}
+357|Para a EUROPA.
+358|Para JAPÃO, TAIWAN, FILIPINAS.
+359|Para EUA e CANADÁ.
+360|Forçar saída VGA
+361|Forçar estilo e tema padrão ao ligar
+362|Forçar um estilo e tema padrão do openMenu
+363|Forçar estilo e tema padrão ao ligar
+364|Formato não suportado para aplicar patches
+365|Formato usado ao converter automaticamente CDs de áudio, CDs de vídeo e imagens de PlayStation para um formato compatível com o GDEMU.
+392|Descritor de volume suplementar desconhecido
+394|GD MENU Card Manager - por Sonik (versão ateam)
+395|O GD MENU Card Manager aceita imagens TOSEC GDI e Redump CUE/BIN modernas (ambas podem estar compactadas em CHD), além de CDI, MDS/MDF e CCD/IMG. Todos esses formatos também podem ser adicionados dentro de arquivos 7Z/RAR/ZIP.
+397|Configuração do GDEMU.INI
+399|Seletor do GDI Shrink
+400|Seletor do GDI Shrink para jogos existentes
+401|Seletor do GDI Shrink para jogos novos
+405|Vídeo do jogo
+406|Jogos que precisam de análise:
+407|Os jogos ocupam menos espaço no cartão SD, não recomendado
+408|Voltar sem continuar
+411|Quanto do vídeo (a partir do início) o Add Video converte. Cada 10 s ocupam cerca de 4 MB no cartão SD.
+412|Mas há situações em que o usuário quer substituí-los na hora pelos arquivos DAT usados para gerar o openMenu do cartão SD. Por exemplo, um usuário de macOS que não pode usar a atualização automática e está vindo de uma versão anterior do
+413|As entradas do ICON.DAT não batem com as do BOX.DAT.\n\nIsso pode acontecer se os arquivos foram alterados separadamente.\n\nClique em Regenerate para gerar o ICON.DAT de novo a partir do BOX.DAT (recomendado).\n\nClique em Proceed para seguir com os arquivos diferentes (alguns ícones podem faltar).\n\nClique em Skip para seguir sem os recursos de capa.
+414|As entradas do ICON.DAT não batem com as do BOX.DAT.\n\nIsso pode acontecer se os arquivos foram alterados separadamente.\n\nClique em Sim para gerar o ICON.DAT de novo a partir do BOX.DAT (recomendado).\n\nClique em Não para seguir com os arquivos diferentes (alguns ícones podem faltar).\n\nClique em Cancelar para seguir sem os recursos de capa.
+415|Arquivo ICON.DAT não encontrado
+416|ICON.DAT não foi encontrado, mas BOX.DAT existe.\n\nO ICON.DAT pode ser gerado a partir do BOX.DAT reduzindo as capas.\n\nClique em Generate para gerar o ICON.DAT a partir do BOX.DAT (recomendado).\n\nClique em Close para fechar e adicionar o ICON.DAT manualmente.\n\nClique em Skip para seguir sem os recursos de capa.
+417|ICON.DAT não foi encontrado, mas BOX.DAT existe.\n\nO ICON.DAT pode ser gerado a partir do BOX.DAT reduzindo as capas.\n\nClique em Sim para gerar o ICON.DAT a partir do BOX.DAT (recomendado).\n\nClique em Não para fechar e adicionar o ICON.DAT manualmente.\n\nClique em Cancelar para seguir sem os recursos de capa.
+419|Informações do IP.BIN
+425|Se um adaptador SD serial não for detectado quando o openMenu abrir, mostrar um aviso para que usuários de VMU serial saibam que precisam reiniciar o console ou o openMenu antes de o leitor SD ser detectado.
+427|Ignorar esta versão e não perguntar de novo até a próxima
+428|Pastas/arquivos ignorados
+429|Imagem
+430|Arquivos de imagem
+434|A lista de arquivos da imagem está vazia para o item CHD
+435|A lista de arquivos da imagem está vazia para o item CUE/BIN
+436|Os arquivos de imagem terão este padrão de nome:
+437|Os arquivos de imagem terão este padrão de nome: \"Title [Serial].png\" para capas de jogos e \"Folder-Path [Folder ID].png\" para capas de pastas.\n\nEscolha a pasta de destino e clique em \"Begin Export\" para fazer a operação.
+439|Importar entradas de DAT
+440|Importar entradas de DAT de uma pasta externa
+441|Importar do disco
+442|Importar todas as entradas (substituir as existentes)
+443|Importação concluída.\n\nEntradas do BOX.DAT mescladas: {0}\nEntradas do META.DAT mescladas: {1}
+444|Entradas a importar e mesclar nos arquivos DAT atuais
+445|Importar todas as entradas, substituindo as que já existem nos DATs atuais
+446|A importação falhou: {0}
+447|Importar só as entradas que faltam
+448|A área temporária de importação está ocupada: {0}
+449|Importar o arquivo 0GDTEX.PVR embutido neste disco como capa.
+450|Importando entradas de DAT
+451|Incluir uma música de fundo no disco do menu
+452|Incluir jogos que estão no cartão SD
+453|Incluir jogos que não estão no cartão SD
+454|Incluir este jogo na redução
+455|Preparação do cartão incompleta
+456|Dados do banco incompletos no registro de recuperação de save.
+457|Registro de recuperação de save incompleto: {0}
+458|Fases de salvamento inconsistentes em {0}
+459|Imagem Alcohol 120% incorreta criada por uma versão antiga do Aaru. Converta a imagem para corrigir.
+460|Informações
+461|Arquivo CUE de entrada não encontrado: {0}
+462|Instalar agora
+463|Instalar a atualização baixada
+464|Espaço insuficiente no cartão SD.\n
+465|Idioma da interface. Vale depois de reiniciar o GD MENU Card Manager.
+467|Entrada do banco inválida no registro de recuperação de save.
+468|Dados do banco inválidos no registro de recuperação de save.
+469|Bloco fmt inválido no arquivo WAV.
+470|Mapeamento de pastas inválido em {0}
+471|Nome de saída da imagem inválido: {0}
+472|Registro de importação inválido em {0}
+473|Registro de recuperação de importação inválido: {0}
+475|Registro de menu inválido em {0}
+477|Metadados de substituição inválidos em {0}
+478|Registro de metadados de substituição inválido: {0}
+479|Mapeamento de trabalho temporário inválido em {0}
+480|É muito recomendado permitir que esses seriais também sejam traduzidos aqui no GD MENU Card Manager, para funcionar com a busca de capas e com os VMUs virtuais.
+482|Manter esta tradução de serial (desmarque para voltar ao serial original)
+483|Manter seus DATs atuais de capas e metadados em vez dos padrões da atualização, preservando suas capas de jogos e pastas
+484|Manter seus arquivos de cheats atuais em vez dos padrões da atualização
+485|Manter seus temas atuais do openMenu em vez dos padrões da atualização
+486|Atalhos de teclado
+487|Idioma
+488|Duração:
+489|Carregar informações dos arquivos que já estão no cartão SD
+490|Carregar o cartão sem migrar
+491|Local
+492|Verificação de travas
+493|Música de fundo em loop
+494|Minúsculas
+496|Arquivo META.DAT não encontrado
+497|Gerenciando jogos
+499|Atualização manual necessária
+500|Marcar todos os jogos da lista para redução
+501|Opções do menu
+502|Opções do menu (modo openMenu)
+503|Tipo de menu
+504|Menu não escolhido nas configurações
+505|Mesclar os arquivos DAT escolhidos nos DATs atuais usando o modo de importação escolhido
+507|Cache de metadados necessário
+508|Os metadados incluem título, Serial ID, região e número/quantidade de discos.
+509|Migrar este cartão para DISCDB.JSON

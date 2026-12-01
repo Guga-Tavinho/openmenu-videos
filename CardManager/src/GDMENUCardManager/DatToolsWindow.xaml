@@ -1,0 +1,113 @@
+<Window x:Class="GDMENUCardManager.DatToolsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="DAT Tools" SizeToContent="Height" Width="595" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="10">
+        <TabControl>
+            <!-- Import DAT Entries Tab -->
+            <TabItem Header="Import DAT Entries">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Instructions -->
+                    <TextBlock Grid.Row="0" TextWrapping="Wrap" Margin="0,0,0,15" Foreground="Black" xml:space="preserve"><Run FontWeight="Bold">Import entries to merge into the current DAT files</Run><LineBreak/><LineBreak/><Run>Before this process is initiated, the DATs that currently reside in the "tools\openMenu\menu_data" folder will be backed up to the "dat_backups" folder.</Run><LineBreak/><LineBreak/><Run>Use </Run><Run FontWeight="Bold">Browse</Run><Run> to select a folder containing either BOX.DAT or META.DAT (or both), as ICON.DAT will be automatically generated from BOX.DAT.</Run><LineBreak/><LineBreak/><Run>Decide if only entries missing from the current DATs should be imported, or if all entries should be imported, overwriting anything currently existing. Then, click </Run><Run FontWeight="Bold">Begin Import</Run><Run> to perform this operation.</Run><LineBreak/><LineBreak/><Run>Please note that any unsaved artwork changes from this session will also be included.</Run></TextBlock>
+
+                    <!-- Radio buttons for import mode -->
+                    <StackPanel Grid.Row="1" Margin="0,0,0,15">
+                        <RadioButton x:Name="RadioImportMissing" Content="Import only missing entries" IsChecked="True" Foreground="Black"
+                                     ToolTip="Only add entries that don't already exist in the current DATs"/>
+                        <RadioButton x:Name="RadioImportAll" Content="Import all entries (overwrite existing)" Foreground="Black"
+                                     ToolTip="Import every entry, replacing any that already exist in the current DATs"/>
+                    </StackPanel>
+
+                    <!-- Source folder -->
+                    <DockPanel Grid.Row="2" Margin="0,0,0,15">
+                        <Button DockPanel.Dock="Right" Content="Browse..." Padding="10,3" Margin="8,0,0,0" Click="ChooseImportFolder_Click"
+                                ToolTip="Select a folder containing BOX.DAT and/or META.DAT to merge into the current DATs"/>
+                        <TextBox x:Name="TextImportSourcePath" Text="(no folder selected)" IsReadOnly="True" VerticalContentAlignment="Center"/>
+                    </DockPanel>
+
+                    <!-- Buttons -->
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="ButtonBeginImport" Content="Begin Import" Click="BeginImport_Click"
+                                Padding="15,8" IsEnabled="False"
+                                ToolTip="Merge the selected DAT files into the current DATs using the chosen import mode"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- Export Artwork to PNGs Tab -->
+            <TabItem Header="Export Artwork to PNGs">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Instructions -->
+                    <TextBlock Grid.Row="0" TextWrapping="Wrap" Margin="0,0,0,15" Foreground="Black" xml:space="preserve"><Run FontWeight="Bold">Export all assigned artwork, including any in-flight updates from this session, to PNG image files</Run><LineBreak/><LineBreak/><Run>Image files will use the following file name syntax: </Run><Run FontWeight="Bold">Title [Serial].png</Run><Run> for game artwork and </Run><Run FontWeight="Bold">Folder-Path [Folder ID].png</Run><Run> for folder artwork.</Run><LineBreak/><LineBreak/><Run>Select a target output folder, then click </Run><Run FontWeight="Bold">Begin Export</Run><Run> to perform this operation.</Run></TextBlock>
+
+                    <!-- Target folder -->
+                    <DockPanel Grid.Row="1" Margin="0,0,0,15">
+                        <Button DockPanel.Dock="Right" Content="Browse..." Padding="10,3" Margin="8,0,0,0" Click="ChooseExportFolder_Click"
+                                ToolTip="Select an output folder for the exported PNG files"/>
+                        <TextBox x:Name="TextExportTargetPath" Text="(no folder selected)" IsReadOnly="True" VerticalContentAlignment="Center"/>
+                    </DockPanel>
+
+                    <!-- Buttons -->
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="ButtonBeginExport" Content="Begin Export" Click="BeginExport_Click"
+                                Padding="15,8" IsEnabled="False"
+                                ToolTip="Export all assigned artwork (including unsaved changes) as PNGs to the target folder"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- Clear All DAT Entries Tab -->
+            <TabItem Header="Clear All DAT Entries">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Instructions -->
+                    <TextBlock Grid.Row="0" TextWrapping="Wrap" Margin="0,0,0,15" Foreground="Black" xml:space="preserve"><Run FontWeight="Bold">Clear all artwork and metadata from BOX.DAT, ICON.DAT, and META.DAT</Run><LineBreak/><LineBreak/><Run>Doing so will discard any unsaved artwork changes from Games List, as well as remove all saved entries.</Run><LineBreak/><LineBreak/><Run>Before this process is initiated, the DATs that currently reside in the "tools\openMenu\menu_data" folder will be backed up to the "dat_backups" folder.</Run><LineBreak/><LineBreak/><Run>Click </Run><Run FontWeight="Bold">Clear DATs</Run><Run> to perform this operation.</Run></TextBlock>
+
+                    <!-- Button -->
+                    <Button Grid.Row="1" Content="Clear DATs" Click="ClearDats_Click"
+                            Padding="15,8" HorizontalAlignment="Right"
+                            ToolTip="Discard all artwork and metadata from BOX.DAT, ICON.DAT, and META.DAT (current DATs are backed up first)"/>
+                </Grid>
+            </TabItem>
+
+            <!-- Overwrite DATs With SD Card Tab -->
+            <TabItem Header="Overwrite DATs With SD Card">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Instructions -->
+                    <TextBlock Grid.Row="0" TextWrapping="Wrap" Margin="0,0,0,15" Foreground="Black" xml:space="preserve"><Run FontWeight="Bold">Overwrite GD MENU Card Manager's local DAT files with those already on the openMenu SD card</Run><LineBreak/><LineBreak/><Run>The DAT files in the "tools\openMenu\menu_data" folder are used each time openMenu is rebuilt and saved to the GDEMU SD card.</Run><LineBreak/><LineBreak/><Run>However, there are several scenarios where a user may wish to immediately overwrite those with the DAT files that were used to generate their SD card's openMenu. For example, a macOS user who cannot use the auto-update function and is upgrading from a previous version of </Run><Run FontWeight="Bold">openMenu Virtual Folder Bundle</Run><Run> will likely already have custom artwork.</Run><LineBreak/><LineBreak/><Run>While such users can easily copy the DAT files from their previous version of GD MENU Card Manager's "tools\openMenu\menu_data" folder into the current version's "menu_data" folder, the tool here can perform this automatically using the SD card itself as the source.</Run></TextBlock>
+
+                    <!-- Button -->
+                    <Button Grid.Row="1" Content="Overwrite DATs" Click="OverwriteDats_Click"
+                            Padding="15,8" HorizontalAlignment="Right"
+                            ToolTip="Replace the local DAT files with the ones currently on the openMenu SD card"/>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

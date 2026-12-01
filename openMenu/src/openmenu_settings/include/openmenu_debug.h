@@ -1,0 +1,54 @@
+/*
+ * File: openmenu_debug.h
+ * Project: openMenu
+ *
+ * Debug feature toggles. Set to 1 to enable.
+ */
+
+#ifndef OPENMENU_DEBUG_H
+#define OPENMENU_DEBUG_H
+
+/*
+ * DEBUG_MAPLE_FLASH - Flash screen colors during boot to diagnose hangs
+ *
+ * When enabled, the screen will flash different colors at each stage of
+ * maple device initialization. The last color shown indicates where a
+ * hang occurs.
+ *
+ * Color sequence in main.c:
+ *   RED (255,0,0)     - Before maple_wait_scan()
+ *   GREEN (0,255,0)   - After maple_wait_scan()
+ *   CYAN (0,255,255)  - Before init_gfx_pvr()
+ *   BLUE (0,0,255)    - Before vm2_rescan()
+ *   YELLOW (255,255,0) - After vm2_rescan()
+ *   MAGENTA (255,0,255) - Before savefile_init()
+ *   WHITE (255,255,255) - Init complete
+ *
+ * Color sequence in openmenu_savefile.c (after MAGENTA):
+ *   Dark Blue (0,0,128) - Before setup_savefile_internal()
+ *   Dark Yellow (128,128,0) - After setup_savefile_internal()
+ *   Dark Cyan (0,128,128) - Before sd_savefile_init()
+ *   Dark Magenta (128,0,128) - After sd_savefile_init()
+ *   [If SD loads: return after next 2 flashes]
+ *   Dark Red (128,0,0) - Before has_any_vmu()
+ *   Dark Green (0,128,0) - VMU found / Orange (255,128,0) - No VMU
+ *   [If SD failed, continue to VMU path:]
+ *   Bright Pink (255,128,128) - Before find_first_valid_savefile_device()
+ *   Light Green (128,255,128) - After find_first_valid_savefile_device()
+ *
+ * Each flash lasts 300ms, so boot will be ~4.5 seconds slower when enabled.
+ */
+#define DEBUG_MAPLE_FLASH 0
+
+/* Logs each boot step on screen with its result and time, then holds the log
+ * until START. See BOOT_TRACE_PLAN.md. */
+#ifndef DEBUG_BOOT_TRACE
+#define DEBUG_BOOT_TRACE 0
+#endif
+
+/* Replaces VMU time sync with a read-only clock probe and packet popup. */
+#ifndef DEBUG_VMU_SYNC
+#define DEBUG_VMU_SYNC 0
+#endif
+
+#endif /* OPENMENU_DEBUG_H */
