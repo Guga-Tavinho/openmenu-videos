@@ -29,8 +29,9 @@
                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Button>
 
+            <StackPanel VerticalAlignment="Center" Margin="0,0,32,0">
             <Border BorderBrush="Gray" BorderThickness="1"
-                    Width="260" Height="260" VerticalAlignment="Center" Margin="0,0,32,0">
+                    Width="260" Height="260">
                 <Grid>
                     <TextBlock Text="No artwork assigned" HorizontalAlignment="Center" VerticalAlignment="Center">
                         <TextBlock.Style>
@@ -56,8 +57,22 @@
                             </Style>
                         </Image.Style>
                     </Image>
+
+                    <!-- Game video, shown by the > arrow when the game has one -->
+                    <Grid x:Name="VideoLayer" Background="Black" Visibility="Collapsed" Cursor="Hand"
+                          MouseLeftButtonUp="VideoLayer_Click" ToolTip="Click to pause or play">
+                        <Image x:Name="VideoImage" Stretch="Fill" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               RenderOptions.BitmapScalingMode="Linear"/>
+                        <Border x:Name="PlayIcon" Width="56" Height="56" CornerRadius="28" Background="#A0000000"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+                            <Path Data="M 0,0 L 18,11 L 0,22 Z" Fill="White" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  Margin="5,0,0,0"/>
+                        </Border>
+                    </Grid>
                 </Grid>
             </Border>
+            <TextBlock x:Name="PreviewCaption" HorizontalAlignment="Center" Margin="0,4,0,0" Foreground="DimGray" FontSize="11"/>
+            </StackPanel>
 
             <Button Click="NavigateNext_Click"
                     IsEnabled="{Binding CanNavigateNext}"

@@ -70,7 +70,13 @@ Qualquer botão volta ao menu exatamente como estava.
 |---|---|
 | ![](docs/capturas/cardmanager_videos_online.png) | ![](docs/capturas/cardmanager_buscar_online.png) |
 
-![Seção de vídeo no Card Manager](docs/capturas/cardmanager_ptbr_capa.png)
+Para ver o vídeo de um jogo, abra a janela de artes e clique em **>**: o vídeo
+toca no lugar da capa, com som, do jeito que o openMenu vai mostrar (clique nele
+para pausar). Outro **>** vai para o próximo jogo e **<** volta para a capa.
+
+| Capa | Vídeo |
+|---|---|
+| ![](docs/capturas/cardmanager_ptbr_capa.png) | ![](docs/capturas/cardmanager_previa_video.png) |
 
 **Espaço no SD:** cada 10 s de vídeo ocupam cerca de 4 MB (30 s ≈ 12 MB por
 jogo). Os vídeos são convertidos para 256×256, 20 fps, com som estéreo.

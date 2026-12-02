@@ -24,6 +24,10 @@ EXTRA = {
     "Game videos, screensaver and Brazilian Portuguese translation":
         "Vídeos dos jogos, protetor de tela e tradução para português do Brasil",
     "Based on": "Baseado em",
+    # video preview in the artwork window
+    "Click to pause or play": "Clique para pausar ou tocar",
+    "Video as openMenu plays it. Click it to pause.": "Vídeo como o openMenu mostra. Clique para pausar.",
+    "Cover. Press > to watch the video.": "Capa. Clique em > para ver o vídeo.",
     # online videos
     "Search Online": "Buscar online",
     "Find this game's video in the online video repository, then download and convert it":

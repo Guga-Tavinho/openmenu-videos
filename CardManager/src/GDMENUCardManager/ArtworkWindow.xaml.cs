@@ -52,8 +52,13 @@ namespace GDMENUCardManager
         }
         public string WindowTitle => $"Artwork - {_item.Name}";
 
-        public bool CanNavigatePrev => _navigableItems != null && _currentIndex > 0;
-        public bool CanNavigateNext => _navigableItems != null && _currentIndex >= 0 && _currentIndex < _navigableItems.Count - 1;
+        // The arrows step through cover -> video (when the game has one) -> next game
+        public bool CanNavigatePrev => _showingVideo || (_navigableItems != null && _currentIndex > 0);
+        public bool CanNavigateNext => (HasVideo && !_showingVideo)
+                                       || (_navigableItems != null && _currentIndex >= 0 && _currentIndex < _navigableItems.Count - 1);
+
+        private OmvPreviewPlayer _player;
+        private bool _showingVideo;
 
         private BitmapSource _previewImage;
         public BitmapSource PreviewImage
@@ -142,6 +147,7 @@ namespace GDMENUCardManager
             };
 
             this.Closing += ArtworkWindow_Closing;
+            this.Closed += (s, e) => HideVideo();
             this.KeyDown += (s, e) =>
             {
                 if (e.Key == System.Windows.Input.Key.Left || e.Key == System.Windows.Input.Key.Right)
@@ -157,7 +163,12 @@ namespace GDMENUCardManager
                         _keyHoldCount = 0;
                     }
 
-                    if (e.Key == System.Windows.Input.Key.Left) Navigate(-step);
+                    if (step == 1)
+                    {
+                        if (e.Key == System.Windows.Input.Key.Left) StepPrev();
+                        else StepNext();
+                    }
+                    else if (e.Key == System.Windows.Input.Key.Left) Navigate(-step);
                     else Navigate(step);
                     e.Handled = true;
                 }
@@ -194,6 +205,7 @@ namespace GDMENUCardManager
 
         private void LoadItem(GdItem item)
         {
+            HideVideo();
             _item = item;
             Serial = BoxDatManager.NormalizeSerial(item.ProductNumber);
             RaisePropertyChanged(nameof(WindowTitle));
@@ -302,12 +314,96 @@ namespace GDMENUCardManager
 
         private void NavigatePrev_Click(object sender, RoutedEventArgs e)
         {
-            Navigate(-1);
+            StepPrev();
         }
 
         private void NavigateNext_Click(object sender, RoutedEventArgs e)
         {
+            StepNext();
+        }
+
+        private void StepNext()
+        {
+            if (!_showingVideo && HasVideo)
+            {
+                ShowVideo();
+                return;
+            }
+            HideVideo();
             Navigate(1);
+        }
+
+        private void StepPrev()
+        {
+            if (_showingVideo)
+            {
+                HideVideo();
+                return;
+            }
+            Navigate(-1);
+        }
+
+        // ------------------------------------------------------------------
+        // Video preview
+        // ------------------------------------------------------------------
+
+        private void ShowVideo()
+        {
+            HideVideo();
+            var path = string.IsNullOrEmpty(Serial) ? null : _manager.Videos.ClipPath(Serial);
+            if (path == null || !File.Exists(path))
+                return;
+            try
+            {
+                _player = new OmvPreviewPlayer(path);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, "Game Video", MessageBoxButton.OK, MessageBoxImage.None);
+                return;
+            }
+
+            // fit the clip's display aspect (4:3, 16:9...) inside the square box
+            const double box = 258;
+            double aspect = _player.Aspect;
+            VideoImage.Width = aspect >= 1 ? box : box * aspect;
+            VideoImage.Height = aspect >= 1 ? box / aspect : box;
+            VideoImage.Source = _player.Frame;
+            _player.StateChanged += (_, _) => PlayIcon.Visibility = _player != null && !_player.IsPlaying ? Visibility.Visible : Visibility.Collapsed;
+            VideoLayer.Visibility = Visibility.Visible;
+            _showingVideo = true;
+            _player.Play();
+            UpdatePreviewCaption();
+        }
+
+        private void HideVideo()
+        {
+            if (_player != null)
+            {
+                _player.Dispose();
+                _player = null;
+            }
+            VideoImage.Source = null;
+            VideoLayer.Visibility = Visibility.Collapsed;
+            PlayIcon.Visibility = Visibility.Collapsed;
+            _showingVideo = false;
+            UpdatePreviewCaption();
+        }
+
+        private void VideoLayer_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            _player?.Toggle();
+        }
+
+        private void UpdatePreviewCaption()
+        {
+            if (PreviewCaption == null)
+                return;
+            PreviewCaption.Text = _showingVideo
+                ? Loc.T("Video as openMenu plays it. Click it to pause.")
+                : HasVideo ? Loc.T("Cover. Press > to watch the video.") : string.Empty;
+            RaisePropertyChanged(nameof(CanNavigatePrev));
+            RaisePropertyChanged(nameof(CanNavigateNext));
         }
 
         private void DisplayPvrData(byte[] pvrData)
@@ -515,6 +611,9 @@ namespace GDMENUCardManager
             RaisePropertyChanged(nameof(CanAddVideo));
             var info = string.IsNullOrEmpty(Serial) ? null : _manager.Videos.GetInfo(Serial);
             HasVideo = info != null;
+            if (!HasVideo && _showingVideo)
+                HideVideo();
+            UpdatePreviewCaption();
             if (info == null)
             {
                 VideoStatusText = "No video. openMenu shows the artwork.";
@@ -602,6 +701,7 @@ namespace GDMENUCardManager
             try
             {
                 IsEnabled = false;
+                HideVideo();
                 if (remote != null)
                 {
                     var download = new Progress<double>(p => progressWindow.ProcessedItems = (int)(p * 100));
@@ -620,6 +720,7 @@ namespace GDMENUCardManager
                 progressWindow = null;
 
                 RefreshVideoState();
+                ShowVideo(); // let the user see (and hear) the result right away
                 var size = ByteSize.FromBytes(result.FileSize);
                 MessageBox.Show(this,
                     Loc.T("Video converted ({0} s, {1}, {2}).", result.Duration.TotalSeconds.ToString("0.#"),
@@ -655,6 +756,7 @@ namespace GDMENUCardManager
             try
             {
                 IsEnabled = false;
+                HideVideo();
                 var serial = Serial;
                 await Task.Run(() =>
                 {
