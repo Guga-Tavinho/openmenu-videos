@@ -20,7 +20,7 @@
             </TextBlock>
 
             <TextBlock Margin="0 0 0 15">
-                <Hyperlink RequestNavigate="Changelog_RequestNavigate" NavigateUri="https://github.com/DerekPascarella/openMenu-Virtual-Folder-Bundle?tab=readme-ov-file#changelog" ToolTip="Open the changelog in your web browser">View Changelog</Hyperlink>
+                <Hyperlink RequestNavigate="Changelog_RequestNavigate" NavigateUri="https://github.com/Guga-Tavinho/openmenu-videos/releases" ToolTip="Open the changelog in your web browser">View Changelog</Hyperlink>
             </TextBlock>
 
             <TextBlock TextWrapping="Wrap" Text="Would you like to update now? An update wizard will walk you through options to preserve your current assets."/>

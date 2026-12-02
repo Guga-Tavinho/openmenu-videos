@@ -18,6 +18,10 @@ OUT = os.path.normpath(os.path.join(HERE, "..", "..", "CardManager", "src", "GDM
                                     "Localization", "pt-BR.json"))
 
 EXTRA = {
+    # About window
+    "Check GitHub for a newer version of this edition": "Procurar no GitHub uma versão mais nova desta edição",
+    "Game videos, screensaver and PT-BR translation - Tavinho Games; GDEMU - Deunan; gdMenu - neuroacid; openMenu - mrneo240; GdiBuilder - Paul Kratt; GdiShrink - FamilyGuy; Aaru - Natalia Portillo; PuyoTools - Nick Woronekin; Redump2CDI - darc; gdidrop - feyris-tan; libchdr - Romain Tisserand; ImageSharp - SixLabors; ClosedXML - Jan Havlíček; 7z - Igor Pavlov; SevenZipSharp - Joel Ahlgren":
+        "Vídeos dos jogos, protetor de tela e tradução PT-BR - Tavinho Games; GDEMU - Deunan; gdMenu - neuroacid; openMenu - mrneo240; GdiBuilder - Paul Kratt; GdiShrink - FamilyGuy; Aaru - Natalia Portillo; PuyoTools - Nick Woronekin; Redump2CDI - darc; gdidrop - feyris-tan; libchdr - Romain Tisserand; ImageSharp - SixLabors; ClosedXML - Jan Havlíček; 7z - Igor Pavlov; SevenZipSharp - Joel Ahlgren",
     "Games List [": "Lista de jogos [",
     "Assign": "Atribuir",
     "Credits of this edition": "Créditos desta edição",

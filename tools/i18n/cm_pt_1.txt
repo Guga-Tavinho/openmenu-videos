@@ -157,7 +157,7 @@
 176|Arquivo compactado
 177|Conteúdo de {0} pasta(s) ordenado pelo título.
 178|Menu de contexto → Assign Folder Path para organizar um ou mais jogos numa pasta. Assign Additional Folder Paths coloca um jogo em até cinco pastas adicionais.
-179|Menu de contexto → Auto Rename
+179|Menu → Auto Rename
 180|Continuar
 181|Continuar mesmo com o aviso
 182|Continuar para o download

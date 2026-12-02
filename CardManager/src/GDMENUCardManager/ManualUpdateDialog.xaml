@@ -20,7 +20,7 @@
             <TextBlock TextWrapping="Wrap" Margin="0 0 0 10" Text="To upgrade, download the release package from the GitHub repository:"/>
 
             <TextBlock Margin="0 0 0 0">
-                <Hyperlink RequestNavigate="ReleasesLink_RequestNavigate" NavigateUri="https://github.com/DerekPascarella/openMenu-Virtual-Folder-Bundle/releases" ToolTip="Open the releases page in your web browser">https://github.com/DerekPascarella/openMenu-Virtual-Folder-Bundle/releases</Hyperlink>
+                <Hyperlink RequestNavigate="ReleasesLink_RequestNavigate" NavigateUri="https://github.com/Guga-Tavinho/openmenu-videos/releases" ToolTip="Open the releases page in your web browser">https://github.com/Guga-Tavinho/openmenu-videos/releases</Hyperlink>
             </TextBlock>
         </StackPanel>
 

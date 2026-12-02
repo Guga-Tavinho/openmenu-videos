@@ -2,11 +2,11 @@
 261|Isso descarta as alterações de capa não salvas da lista de jogos e remove todas as entradas salvas.\n\nAntes de começar, os DATs que estão em {0} serão copiados para a pasta {1}.\n\nClique em \"Clear DATs\" para fazer a operação.
 262|Clique duas vezes para renomear pastas. Arraste pastas para mudá-las de lugar. Clique com o botão direito numa pasta para ordenar o conteúdo. As alterações valem quando você clicar em
 263|Clique duas vezes para renomear pastas. Arraste pastas para mudá-las de lugar. Clique com o botão direito numa pasta para ordenar o conteúdo. As alterações valem quando você clicar em Apply Changes.
-264|Clique duas vezes, F2 ou menu de contexto
+264|Duplo clique, F2 ou menu de contexto
 265|Baixar e instalar a atualização
 266|Velocidade do download: {0}
 267|Baixando a atualização {0}...
-268|Arrastar e soltar ou botões para cima/baixo
+268|Arrastar ou botões de subir/descer
 269|Imagem GDI do Dreamcast
 271|Campo duplicado do banco de dados no registro de recuperação de save.
 272|Campo duplicado no registro de recuperação de save: {0}

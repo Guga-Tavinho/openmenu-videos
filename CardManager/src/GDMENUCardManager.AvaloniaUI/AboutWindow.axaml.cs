@@ -107,7 +107,7 @@ namespace GDMENUCardManager
 
         private void LinkText_PointerPressed(object sender, PointerPressedEventArgs e)
         {
-            var url = @"https://github.com/DerekPascarella/openMenu-Virtual-Folder-Bundle";
+            var url = @"https://github.com/Guga-Tavinho/openmenu-videos";
             try
             {
                 if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))

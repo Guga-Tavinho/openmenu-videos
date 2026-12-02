@@ -12,7 +12,7 @@
             <TextBlock FontWeight="Bold" FontSize="16">GD MENU Card Manager - by Sonik (ateam version)</TextBlock>
             <TextBlock Margin="0,2,0,0">A tool to manage a GDEMU SD card and its contents</TextBlock>
             <TextBlock Margin="0,8,0,0">
-                <Hyperlink RequestNavigate="Hyperlink_RequestNavigate" NavigateUri="https://github.com/DerekPascarella/openMenu-Virtual-Folder-Bundle">https://github.com/DerekPascarella/openMenu-Virtual-Folder-Bundle</Hyperlink>
+                <Hyperlink RequestNavigate="Hyperlink_RequestNavigate" NavigateUri="https://github.com/Guga-Tavinho/openmenu-videos">https://github.com/Guga-Tavinho/openmenu-videos</Hyperlink>
             </TextBlock>
 
             <Separator Margin="0,12"/>
@@ -200,7 +200,7 @@
                     <TextBlock FontWeight="Bold" TextWrapping="Wrap">Save Options</TextBlock>
                     <Grid Margin="0,4,0,0">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="140"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
@@ -219,13 +219,13 @@
 
             <!-- Credits -->
             <TextBlock FontWeight="Bold" TextWrapping="Wrap">Credits</TextBlock>
-            <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">GDEMU - Deunan; gdMenu - neuroacid; openMenu - mrneo240; GdiBuilder - Paul Kratt; GdiShrink - FamilyGuy; Aaru - Natalia Portillo; PuyoTools - Nick Woronekin; Redump2CDI - darc; gdidrop - feyris-tan; libchdr - Romain Tisserand; ImageSharp - SixLabors; ClosedXML - Jan Havlíček; 7z - Igor Pavlov; SevenZipSharp - Joel Ahlgren</TextBlock>
+            <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">Game videos, screensaver and PT-BR translation - Tavinho Games; GDEMU - Deunan; gdMenu - neuroacid; openMenu - mrneo240; GdiBuilder - Paul Kratt; GdiShrink - FamilyGuy; Aaru - Natalia Portillo; PuyoTools - Nick Woronekin; Redump2CDI - darc; gdidrop - feyris-tan; libchdr - Romain Tisserand; ImageSharp - SixLabors; ClosedXML - Jan Havlíček; 7z - Igor Pavlov; SevenZipSharp - Joel Ahlgren</TextBlock>
         </StackPanel>
 
         <!-- Check for Updates button (top-right, rendered after StackPanel so it's on top for clicks) -->
         <Button Content="Check for Updates" Click="CheckForUpdatesButton_Click"
                 HorizontalAlignment="Right" VerticalAlignment="Top"
                 Height="28" Padding="12 0"
-                ToolTip="Check GitHub for a newer version of openMenu Virtual Folder Bundle"/>
+                ToolTip="Check GitHub for a newer version of this edition"/>
     </Grid>
 </Window>
