@@ -80,6 +80,7 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center">
                     <TextBlock Text="Game Video" FontWeight="Bold" Foreground="Black"/>
@@ -91,10 +92,13 @@
                                   ToolTip="How much of the video (from the start) Add Video converts. Each 10 s takes about 4 MB on the SD card."/>
                     </StackPanel>
                 </StackPanel>
-                <Button Grid.Column="1" Content="Add Video" Click="AddVideo_Click" Padding="12,6" Margin="10,0,0,0"
+                <Button Grid.Column="1" Content="Search Online" Click="SearchOnlineVideo_Click" Padding="12,6" Margin="10,0,0,0"
+                        IsEnabled="{Binding CanAddVideo}"
+                        ToolTip="Find this game's video in the online video repository, then download and convert it"/>
+                <Button Grid.Column="2" Content="Add Video" Click="AddVideo_Click" Padding="12,6" Margin="10,0,0,0"
                         IsEnabled="{Binding CanAddVideo}"
                         ToolTip="Convert a video file (MP4, MKV, AVI...) into a preview that openMenu plays in place of this game's artwork"/>
-                <Button Grid.Column="2" Content="Remove Video" Click="RemoveVideo_Click" Padding="12,6" Margin="10,0,0,0"
+                <Button Grid.Column="3" Content="Remove Video" Click="RemoveVideo_Click" Padding="12,6" Margin="10,0,0,0"
                         IsEnabled="{Binding HasVideo}"
                         ToolTip="Remove this game's video preview"/>
             </Grid>

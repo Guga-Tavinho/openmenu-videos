@@ -52,11 +52,23 @@ Qualquer botão volta ao menu exatamente como estava.
    Não precisa instalar nada: o .NET e o ffmpeg, que converte os vídeos, já
    vêm junto.
 2. Abra o `GDMENUCardManager.exe` e carregue o seu SD normalmente.
-3. Em cada jogo, abra a janela de artes (a mesma de trocar a capa). Na seção
-   **Vídeo do jogo**, escolha a duração (15, 20 ou 30 s) e clique em
-   **Adicionar vídeo**. Escolha um MP4, MKV ou AVI, que pode ser um gameplay
-   baixado da internet ou gravado por você.
+3. Coloque os vídeos, de um destes jeitos:
+   - **Todos de uma vez:** botão **Vídeos online**, acima da lista de jogos.
+     Ele procura na pasta [`videos`](videos) deste repositório um vídeo para
+     cada jogo que ainda não tem, pelo nome do jogo, e mostra a lista para
+     conferir. Os que batem certinho já vêm marcados. Desmarque o que não quiser,
+     clique duas vezes num jogo para escolher outro vídeo e clique em
+     **Baixar e converter**.
+   - **Um jogo:** abra a janela de artes do jogo (a mesma de trocar a capa) e,
+     na seção **Vídeo do jogo**, escolha a duração (15, 20 ou 30 s) e clique em
+     **Buscar online** para escolher um vídeo da pasta `videos`, ou em
+     **Adicionar vídeo** para usar um arquivo do seu computador (MP4, MKV,
+     AVI...).
 4. Clique em **Salvar alterações**. O menu novo e os vídeos vão para o SD.
+
+| Vídeos online (todos os jogos) | Buscar online (um jogo) |
+|---|---|
+| ![](docs/capturas/cardmanager_videos_online.png) | ![](docs/capturas/cardmanager_buscar_online.png) |
 
 ![Seção de vídeo no Card Manager](docs/capturas/cardmanager_ptbr_capa.png)
 

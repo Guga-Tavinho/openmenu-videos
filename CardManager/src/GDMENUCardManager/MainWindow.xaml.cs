@@ -334,6 +334,9 @@ namespace GDMENUCardManager
 
             // Update repo override (for testing)
             UpdateManager.RepoOverride = ConfigurationManager.AppSettings["UpdateRepoOverride"];
+            var videoRepo = ConfigurationManager.AppSettings["VideoRepo"];
+            if (!string.IsNullOrWhiteSpace(videoRepo))
+                Core.Video.OnlineVideoCatalog.Repo = videoRepo.Trim();
 
             Title = "GD MENU Card Manager " + Constants.Version;
 
@@ -1426,6 +1429,19 @@ namespace GDMENUCardManager
             window.DataContext = this;
             window.Owner = this;
             window.ShowDialog();
+        }
+
+        private void ButtonOnlineVideos_Click(object sender, RoutedEventArgs e)
+        {
+            IsBusy = true;
+            try
+            {
+                new OnlineVideosBatchWindow(Manager) { Owner = this }.ShowDialog();
+            }
+            finally
+            {
+                IsBusy = false;
+            }
         }
 
         private void ButtonDatTools_Click(object sender, RoutedEventArgs e)

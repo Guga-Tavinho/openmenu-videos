@@ -24,6 +24,48 @@ EXTRA = {
     "Game videos, screensaver and Brazilian Portuguese translation":
         "Vídeos dos jogos, protetor de tela e tradução para português do Brasil",
     "Based on": "Baseado em",
+    # online videos
+    "Search Online": "Buscar online",
+    "Find this game's video in the online video repository, then download and convert it":
+        "Procura o vídeo deste jogo no repositório online, baixa e converte",
+    "Search Online Video": "Buscar vídeo online",
+    "Videos from {0}": "Vídeos de {0}",
+    "Search:": "Buscar:",
+    "Download and Convert": "Baixar e converter",
+    "Download and Convert ({0})": "Baixar e converter ({0})",
+    "Nothing found. Try fewer words.": "Nada encontrado. Tente menos palavras.",
+    "{0} video(s)": "{0} vídeo(s)",
+    "Could not read the online video list:": "Não foi possível ler a lista de vídeos online:",
+    "Downloading {0}...": "Baixando {0}...",
+    "Online Videos": "Vídeos online",
+    "Find, download and convert videos from the online repository for the games that have none":
+        "Procura, baixa e converte vídeos do repositório online para os jogos que ainda não têm",
+    "(none, double-click to choose)": "(nenhum, clique duas vezes para escolher)",
+    "good": "boa",
+    "check": "conferir",
+    "Finds a video in {0} for each game that has none. Check the list: untick what you don't want and double-click a game to pick another video.":
+        "Procura em {0} um vídeo para cada jogo que ainda não tem. Confira a lista: desmarque o que não quiser e clique duas vezes num jogo para escolher outro vídeo.",
+    "Select all": "Marcar todos",
+    "Select none": "Desmarcar todos",
+    "Use": "Usar",
+    "Game": "Jogo",
+    "Video found": "Vídeo encontrado",
+    "Match": "Semelhança",
+    "Result": "Resultado",
+    "Reading the online video list...": "Lendo a lista de vídeos online...",
+    "Every game on the list already has a video.": "Todos os jogos da lista já têm vídeo.",
+    "{0} game(s) without a video. {1} with a good match are ticked.":
+        "{0} jogo(s) sem vídeo. {1} com boa semelhança já estão marcados.",
+    "Stop": "Parar",
+    "downloading...": "baixando...",
+    "converting...": "convertendo...",
+    "{0} of {1}: downloading {2}": "{0} de {1}: baixando {2}",
+    "{0} of {1}: converting {2}": "{0} de {1}: convertendo {2}",
+    "stopped": "parado",
+    "{0} video(s) converted, {1} failed.": "{0} vídeo(s) convertido(s), {1} com erro.",
+    "Click \"Save Changes\" in the main window to send them to the SD card.":
+        "Clique em \"Salvar alterações\" na janela principal para enviar ao SD.",
+    "Converting videos needs ffmpeg.": "Converter vídeos precisa do ffmpeg.",
     "Close": "Fechar",
     "Manage": "Editar",
     "The new language is used after GD MENU Card Manager restarts. Restart now?":

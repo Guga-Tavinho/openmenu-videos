@@ -526,16 +526,21 @@ namespace GDMENUCardManager
                 info.Fps.ToString("0"), sound, size.ToString("0.#"));
         }
 
+        private bool CheckFfmpeg()
+        {
+            if (OmvEncoder.IsFfmpegAvailable())
+                return true;
+            MessageBox.Show(this,
+                "Converting videos needs ffmpeg.\n\nPut ffmpeg.exe and ffprobe.exe in the tools\\ffmpeg folder next to " +
+                "GD MENU Card Manager, or install ffmpeg so it is on the PATH (for example: winget install ffmpeg).",
+                "Game Video", MessageBoxButton.OK, MessageBoxImage.None);
+            return false;
+        }
+
         private async void AddVideo_Click(object sender, RoutedEventArgs e)
         {
-            if (!OmvEncoder.IsFfmpegAvailable())
-            {
-                MessageBox.Show(this,
-                    "Converting videos needs ffmpeg.\n\nPut ffmpeg.exe and ffprobe.exe in the tools\\ffmpeg folder next to " +
-                    "GD MENU Card Manager, or install ffmpeg so it is on the PATH (for example: winget install ffmpeg).",
-                    "Game Video", MessageBoxButton.OK, MessageBoxImage.None);
+            if (!CheckFfmpeg())
                 return;
-            }
 
             var fileDialog = new OpenFileDialog
             {
@@ -545,20 +550,65 @@ namespace GDMENUCardManager
             if (fileDialog.ShowDialog(this) != true)
                 return;
 
+            await ConvertVideoAsync(fileDialog.FileName, null);
+        }
+
+        private async void SearchOnlineVideo_Click(object sender, RoutedEventArgs e)
+        {
+            if (!CheckFfmpeg())
+                return;
+
+            IReadOnlyList<RemoteVideo> videos;
+            try
+            {
+                IsEnabled = false;
+                System.Windows.Input.Mouse.OverrideCursor = System.Windows.Input.Cursors.Wait;
+                videos = await OnlineVideoCatalog.GetVideosAsync();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, Loc.T("Could not read the online video list:") + "\n\n" + ex.Message,
+                    "Game Video", MessageBoxButton.OK, MessageBoxImage.None);
+                return;
+            }
+            finally
+            {
+                System.Windows.Input.Mouse.OverrideCursor = null;
+                IsEnabled = true;
+            }
+
+            var picker = new OnlineVideoPickerWindow(videos, _item.Name, _item.Region, _item.Disc) { Owner = this };
+            if (picker.ShowDialog() != true || picker.SelectedVideo == null)
+                return;
+
+            await ConvertVideoAsync(null, picker.SelectedVideo);
+        }
+
+        /// <summary>Converts a local file, or downloads an online video first, into this game's clip.</summary>
+        private async Task ConvertVideoAsync(string source, RemoteVideo remote)
+        {
             var serial = Serial;
-            var source = fileDialog.FileName;
             var progressWindow = new ProgressWindow
             {
                 Owner = this,
                 Title = "Converting Video",
                 TotalItems = 100,
-                TextContent = $"Converting {Path.GetFileName(source)} for openMenu..."
+                TextContent = remote != null
+                    ? Loc.T("Downloading {0}...", remote.FileName)
+                    : $"Converting {Path.GetFileName(source)} for openMenu..."
             };
             progressWindow.Show();
 
             try
             {
                 IsEnabled = false;
+                if (remote != null)
+                {
+                    var download = new Progress<double>(p => progressWindow.ProcessedItems = (int)(p * 100));
+                    source = await OnlineVideoCatalog.DownloadAsync(remote, download);
+                    progressWindow.ProcessedItems = 0;
+                    progressWindow.TextContent = $"Converting {Path.GetFileName(source)} for openMenu...";
+                }
                 Directory.CreateDirectory(_manager.Videos.Folder);
                 var progress = new Progress<double>(p => progressWindow.ProcessedItems = (int)(p * 100));
                 var result = await OmvEncoder.EncodeAsync(source, _manager.Videos.ClipPath(serial), new OmvOptions { MaxSeconds = VideoSeconds }, progress);

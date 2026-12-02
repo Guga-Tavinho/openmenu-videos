@@ -181,6 +181,10 @@
                             <ContentControl Content="{StaticResource ViewRefresh}" />
                         </Button>
                     </Grid>
+                    <Button DockPanel.Dock="Right" HorizontalAlignment="Right" Padding="10 5" Margin="10 0 0 0" Click="ButtonOnlineVideos_Click"
+                            Visibility="{Binding MenuKindSelected, Converter={StaticResource IsOpenMenuMode}}"
+                            ToolTip="Find, download and convert videos from the online repository for the games that have none"
+                            IsEnabled="{Binding HasSdPath, Mode=OneWay}">Online Videos</Button>
                     <Button DockPanel.Dock="Right" HorizontalAlignment="Right" Padding="10 5" Margin="10 0 0 0" Click="ButtonFolderTools_Click"
                             Visibility="{Binding MenuKindSelected, Converter={StaticResource IsOpenMenuMode}}" ToolTip="Folder artwork and batch folder move/rename tools"
                             IsEnabled="{Binding HasSdPath, Mode=OneWay}">Folder Tools</Button>
