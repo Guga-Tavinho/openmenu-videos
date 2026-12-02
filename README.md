@@ -1,5 +1,7 @@
 # openMenu com Vídeos
 
+**Português** | [English](README.en.md)
+
 Versão modificada do [openMenu Virtual Folder Bundle](https://github.com/DerekPascarella/openMenu-Virtual-Folder-Bundle)
 para Dreamcast com GDEMU. Ela traz:
 
@@ -7,8 +9,6 @@ para Dreamcast com GDEMU. Ela traz:
 - **Protetor de tela** com as capas ou os vídeos em tela cheia.
 - **Menu e GD MENU Card Manager em português do Brasil**, com acentos.
 - **Tema FoldersDefaultPTBR**, com a legenda dos botões em português.
-
-*English summary at the end.*
 
 ![Vídeo tocando no lugar da capa](docs/capturas/flycast_video_16x9.png)
 
@@ -132,21 +132,3 @@ e o teste no emulador estão em [docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.m
 As alterações feitas em cada parte seguem a licença dela. O código-fonte de
 tudo que vai no `.zip` da Release está neste repositório, como a GPL exige.
 
----
-
-## English summary
-
-A modified [openMenu Virtual Folder Bundle](https://github.com/DerekPascarella/openMenu-Virtual-Folder-Bundle)
-for Dreamcast + GDEMU that adds:
-
-- short **game videos with sound in place of the box art**;
-- a **screensaver** that shows box art or game videos full screen after 3, 5
-  or 10 idle minutes;
-- a **Brazilian Portuguese** translation of openMenu (with accented font glyphs)
-  and of GD MENU Card Manager, which keeps English as an option;
-- a **FoldersDefaultPTBR** theme with the button legend in Portuguese.
-
-Download the `.zip` from **Releases** (ffmpeg and .NET are included), then add
-a video per game in the artwork window of the Card Manager and press
-*Save Changes*. **Only tested in the Flycast emulator so far.** Developer notes
-are in [docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.md) (Portuguese).
