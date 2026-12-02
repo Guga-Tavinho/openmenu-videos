@@ -94,8 +94,27 @@ namespace GDMENUCardManager.Core
                 throw new Exception("No track metadata found in CHD file. This may not be a disc image.");
 
             tracks.Sort((a, b) => a.TrackNumber.CompareTo(b.TrackNumber));
+
+            // Older chdman builds (CHD v3/v4) stored Dreamcast GD-ROMs made from a GDI with CD-ROM
+            // track metadata. Their layout still gives them away: data track 1 and audio track 2
+            // filling the low-density area exactly up to LBA 45000, where data track 3 starts.
+            if (!isGdRom && LooksLikeGdRom(tracks))
+                isGdRom = true;
             Tracks = tracks.AsReadOnly();
             IsGdRom = isGdRom;
+        }
+
+        private static bool LooksLikeGdRom(List<ChdTrack> tracks)
+        {
+            if (tracks.Count < 3)
+                return false;
+            var t1 = tracks[0];
+            var t2 = tracks[1];
+            var t3 = tracks[2];
+            return t1.TrackNumber == 1 && t1.IsData
+                && t2.TrackNumber == 2 && t2.IsAudio
+                && t3.TrackNumber == 3 && t3.IsData
+                && t1.Pregap + t1.Frames + t2.Pregap + t2.Frames == 45000;
         }
 
         private bool TryReadTracksWithTag(uint tag, List<ChdTrack> tracks, bool isGdRomTag)

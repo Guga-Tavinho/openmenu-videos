@@ -96,7 +96,7 @@ namespace GDMENUCardManager
                 result.AddedItems.AddRange(added.AddedItems);
                 result.UnsupportedRedumpGdi.AddRange(added.UnsupportedRedumpGdi);
                 invalid.AddRange(added.InvalidDetails.Select(failure =>
-                    $"{failure.Path} - {failure.Message}"));
+                    $"{failure.Path} - {Loc.T(failure.Message)}"));
             }
             else
             {

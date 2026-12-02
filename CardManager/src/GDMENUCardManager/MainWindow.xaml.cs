@@ -2700,7 +2700,11 @@ namespace GDMENUCardManager
 
                     if (invalid.Any())
                     {
-                        var w = new TextWindow("Ignored folders/files", string.Join(Environment.NewLine + Environment.NewLine, invalid));
+                        // path plus the reason, same as a drag and drop shows
+                        var lines = added.InvalidDetails.Count > 0
+                            ? added.InvalidDetails.Select(f => $"{f.Path} - {Loc.T(f.Message)}")
+                            : invalid;
+                        var w = new TextWindow("Ignored folders/files", string.Join(Environment.NewLine + Environment.NewLine, lines));
                         w.Owner = this;
                         w.ShowDialog();
                     }
